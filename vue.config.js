@@ -11,11 +11,6 @@ module.exports = {
           // modify the options...
           return options
         })
-  
-    config.module.rule('pdf')
-      .test(/\.pdf$/)
-      .use('file-loader').loader('file-loader')
-
   },
   "transpileDependencies": [
     "vuetify"

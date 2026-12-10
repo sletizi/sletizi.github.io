@@ -5,7 +5,6 @@ import Home from "./views/Home.vue";
 // Rotte secondarie caricate on demand: tengono fuori dal bundle iniziale
 // dipendenze pesanti come il viewer PDF della pagina progetti.
 const About = () => import(/* webpackChunkName: "about" */ "./views/About.vue");
-const Contacts = () => import(/* webpackChunkName: "contact" */ "./views/Contact.vue");
 const Projects = () => import(/* webpackChunkName: "projects" */ "./views/Projects.vue");
 
 Vue.use(VueRouter);
@@ -41,11 +40,6 @@ export default new VueRouter({
       path: "/about",
       name: "about",
       component: About
-    },
-    {
-      path: "/contact",
-      name: "contact",
-      component: Contacts
     },
     {
       path: "/projects",
