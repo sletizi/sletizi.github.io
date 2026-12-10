@@ -31,17 +31,21 @@
           <h1 class="text-h3 font-weight-bold mb-2">
             {{ project.name }}
           </h1>
+          <!-- come nella versione originale: icona da 40px, grigia -->
           <v-btn
             v-if="project.github"
             :href="project.github"
             target="_blank"
             rel="noopener noreferrer"
-            :icon="isGitlab(project.github) ? mdiGitlab : mdiGithub"
+            icon
             variant="text"
-            size="x-large"
+            size="56"
+            class="repo-button ma-3"
             :aria-label="t('projectsPage.repository', { name: project.name })"
             :title="t('projectsPage.repository', { name: project.name })"
-          />
+          >
+            <v-icon :icon="isGitlab(project.github) ? mdiGitlab : mdiGithub" size="40" />
+          </v-btn>
         </v-col>
 
         <v-col cols="12" md="6" class="d-flex justify-center">
@@ -173,6 +177,11 @@ usePageHead(() => {
 </script>
 
 <style scoped>
+/* il grigio delle icone di Vuetify 2: nero al 54% */
+.repo-button {
+  color: rgba(0, 0, 0, 0.54);
+}
+
 .project-logo {
   display: block;
   width: 150px;
