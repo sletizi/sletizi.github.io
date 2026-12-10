@@ -5,7 +5,6 @@ export default {
     home: 'Home',
     about: 'About me',
     projects: 'Projects',
-    cv: 'CV',
     contacts: 'Contact',
   },
 
@@ -38,7 +37,6 @@ export default {
     data: 'Working with data is what I love: I believe in its power to tell us how things really are, to disprove opinions and to shed light on what is going on.',
     teaching: 'Teaching and training fascinate me. I find it exciting and rewarding to take care of the education of those who will be the next generation of innovators, as well as citizens of the world.',
     cta: 'Find out more',
-    cvButton: 'Go to my CV',
   },
 
   interests: {
@@ -190,11 +188,6 @@ export default {
       techDescription: 'Business Intelligence',
       shortDescription: 'This project collects practical guidelines and deep dives on how to optimise Power BI reports, improving their performance, their structure and the user experience. The guide is split into dedicated sections, each focused on one specific aspect of building effective, fast reports, with hands-on examples and advanced tips. The documentation is available at <a href="https://sletizi.github.io/PowerBiGuide/#/">https://sletizi.github.io/PowerBiGuide</a>',
       description: '<p>This project collects practical guidelines and deep dives on how to optimise Power BI reports, improving their performance, their structure and the user experience. The guide is split into dedicated sections, each focused on one specific aspect of building effective, fast reports, with hands-on examples and advanced tips. The documentation is available at <a href="https://sletizi.github.io/PowerBiGuide/#/">https://sletizi.github.io/PowerBiGuide</a></p>',
-    },
-    'drop-it': {
-      techDescription: 'Web App',
-      shortDescription: "Built for teaching purposes as a digital copy of the original board game 'Pass the bomb'",
-      description: "<p>Built for teaching purposes as a digital copy of the original board game 'Pass the bomb'. Flip through the slides of the PDF to see how it works, or click <a href=\"https://passalabomba.github.io\">passalabomba.github.io</a> to play.</p>",
     },
     scanbage: {
       techDescription: 'Progressive Web App',

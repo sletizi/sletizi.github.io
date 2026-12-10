@@ -5,7 +5,6 @@ export default {
     home: 'Home',
     about: 'Su di me',
     projects: 'Progetti',
-    cv: 'CV',
     contacts: 'Contatti',
   },
 
@@ -38,7 +37,6 @@ export default {
     data: 'Lavorare con i dati mi appassiona: credo nel loro potere di raccontare la realtà, di smentire le opinioni e fare luce sui fenomeni.',
     teaching: 'Mi affascina il mondo dell’insegnamento e della formazione. Trovo stimolante e avvincente prendersi cura della formazione di coloro che saranno la nuova generazione di innovatori, oltre che cittadini del mondo.',
     cta: 'Scopri di più',
-    cvButton: 'Vai al mio CV',
   },
 
   interests: {
@@ -190,11 +188,6 @@ export default {
       techDescription: 'Business Intelligence',
       shortDescription: 'Questo progetto raccoglie linee guida pratiche e approfondimenti per ottimizzare i report Power BI, migliorandone le prestazioni, la struttura e l’esperienza utente. La guida è organizzata in sezioni dedicate, ciascuna focalizzata su uno specifico aspetto dello sviluppo di report efficaci e performanti, con esempi pratici e suggerimenti avanzati. Documentazione disponibile al link <a href="https://sletizi.github.io/PowerBiGuide/#/">https://sletizi.github.io/PowerBiGuide</a>',
       description: '<p>Questo progetto raccoglie linee guida pratiche e approfondimenti per ottimizzare i report Power BI, migliorandone le prestazioni, la struttura e l’esperienza utente. La guida è organizzata in sezioni dedicate, ciascuna focalizzata su uno specifico aspetto dello sviluppo di report efficaci e performanti, con esempi pratici e suggerimenti avanzati. Documentazione disponibile al link <a href="https://sletizi.github.io/PowerBiGuide/#/">https://sletizi.github.io/PowerBiGuide</a></p>',
-    },
-    'drop-it': {
-      techDescription: 'Web App',
-      shortDescription: "Progetto realizzato a scopo didattico come copia digitale del gioco originale 'Pass the bomb'",
-      description: "<p>Progetto realizzato a scopo didattico come copia digitale del gioco originale 'Pass the bomb'. Scorri le slide del pdf per capire come funziona o fai click sul link <a href=\"https://passalabomba.github.io\">passalabomba.github.io</a> per giocare.</p>",
     },
     scanbage: {
       techDescription: 'Progressive Web App',

@@ -100,13 +100,6 @@ export default {
           to: () => this.navigateIfNeeded('/projects'),
         },
         {
-          icon: "mdi-file-account",
-          title: this.$t('nav.cv'),
-          href: "https://drive.google.com/file/d/1kr6Z4y7s8rjbrjvNc6rWa16q1ZhXnbTB/view?usp=sharing",
-          target: "_blank",
-          rel: "noopener noreferrer"
-        },
-        {
           icon: "mdi-email",
           title: this.$t('nav.contacts'),
           to: () => this.$vuetify.goTo('#contact_me'),
@@ -135,7 +128,7 @@ export default {
         event.preventDefault(); // blocca solo la navigazione se c'è una funzione
         item.to();
       }
-      // altrimenti lascia agire href normalmente (es. link al CV)
+      // altrimenti lascia agire href normalmente
     }
 
   }

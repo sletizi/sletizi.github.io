@@ -24,11 +24,11 @@ export default new VueRouter({
         metaTags: [
           {
             name: 'description',
-            content: 'Experiences, Skills, CV'
+            content: 'Experiences, Skills'
           },
           {
             property: 'og:description',
-            content: 'Experiences, Skills, CV'
+            content: 'Experiences, Skills'
           },
           {
             name: 'og:image',

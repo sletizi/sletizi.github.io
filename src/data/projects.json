@@ -40,22 +40,6 @@
         "screenshots":[]
     },
     {
-        "id":"drop-it",
-        "date": 2022,
-        "name":"Drop It!",
-        "logo_file":"logo_dropit.webp",
-        "pdf":"drop_it.pdf",
-        "base64PDF":null,
-        "techs":[
-            "VueJS",
-            "Vuetify",
-            "Python"
-        ],
-        "collaborators":[],
-        "github":"https://github.com/sletizi/passalabomba",
-        "screenshots":[]
-    },
-    {
         "id":"scanbage",
         "date": 2020,
         "name":"Scanbage",
