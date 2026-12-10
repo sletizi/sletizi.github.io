@@ -28,7 +28,7 @@
             v-for="track in trackList"
             :key="track.key"
             class="ma-1"
-            :color="isActive(track.key) ? track.color : undefined"
+            :color="isActive(track.key) ? track.textColor : undefined"
             :variant="isActive(track.key) ? 'flat' : 'tonal'"
             :prepend-icon="isActive(track.key) ? mdiCheck : track.icon"
             :aria-pressed="isActive(track.key) ? 'true' : 'false'"
