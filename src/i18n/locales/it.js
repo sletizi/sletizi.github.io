@@ -237,7 +237,7 @@ export default {
     nextPage: 'Pagina successiva',
     zoomIn: 'Ingrandisci',
     zoomOut: 'Riduci',
-    fitWidth: 'Adatta alla larghezza',
+    fitPage: 'Adatta alla pagina',
     search: 'Cerca nel documento',
     matches: '{current} di {total}',
     noMatches: 'Nessun risultato',

@@ -6,6 +6,7 @@
       bg-color="secondary"
       color="white"
       slider-color="white"
+      grow
       show-arrows
       center-active
       :next-icon="mdiChevronRight"

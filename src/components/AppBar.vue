@@ -6,11 +6,13 @@
       :aria-label="t('nav.homeLogo')"
       @click="spinLogo"
     >
-      <v-avatar color="grey-lighten-5" size="56">
+      <!-- come nella versione originale: cerchio da 60px, immagine larga
+           quanto il cerchio e alta 50px, ritagliata solo sopra e sotto -->
+      <v-avatar color="grey-lighten-5" size="60">
         <img
           src="../assets/logos/logo.webp"
           alt=""
-          width="50"
+          width="60"
           height="50"
           :class="['logo-img', { 'rotate-logo': logoRotation }]"
         >
@@ -109,6 +111,9 @@ const navItems = computed(() => [
 }
 
 .logo-img {
+  display: block;
+  width: 60px;
+  height: 50px;
   object-fit: cover;
 }
 

@@ -237,7 +237,7 @@ export default {
     nextPage: 'Next page',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
-    fitWidth: 'Fit to width',
+    fitPage: 'Fit to page',
     search: 'Search the document',
     matches: '{current} of {total}',
     noMatches: 'No results',

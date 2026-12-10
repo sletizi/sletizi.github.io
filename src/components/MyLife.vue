@@ -60,8 +60,11 @@ function plainCaption(picture) {
   max-width: 320px;
   margin: 0;
   padding: 14px 14px 0;
-  background: #fdfcf8;
-  border: 1px solid #e6e1d6;
+  /* carta da polaroid un po' ingiallita: crema caldo, appena piu' scuro
+     verso i bordi */
+  background-color: #fbf5e1;
+  background-image: radial-gradient(ellipse at center, rgba(255, 252, 240, 0.9) 0%, rgba(243, 232, 200, 0.55) 100%);
+  border: 1px solid #e8dcb8;
   border-radius: 2px;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.12),
@@ -98,7 +101,7 @@ function plainCaption(picture) {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  background: #ece9e1;
+  background: #ebe3cc;
 }
 
 .polaroid__caption {

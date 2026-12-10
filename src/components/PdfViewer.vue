@@ -59,13 +59,13 @@
           @click="zoom(1)"
         />
         <v-btn
-          :icon="mdiArrowExpandHorizontal"
+          :icon="mdiFitToPageOutline"
           variant="text"
           size="small"
           :disabled="!ready"
-          :aria-label="t('pdf.fitWidth')"
-          :title="t('pdf.fitWidth')"
-          @click="fitWidth"
+          :aria-label="t('pdf.fitPage')"
+          :title="t('pdf.fitPage')"
+          @click="fitPage"
         />
       </div>
 
@@ -144,17 +144,39 @@
     />
 
     <!-- DOCUMENTO -------------------------------------------------------- -->
-    <div class="pdf-viewer__frame">
-      <!-- pdf.js vuole un contenitore posizionato in modo assoluto: e' lui
-           che scorre, e dentro crea una pagina per volta solo quando serve -->
+    <!-- Il riquadro prende le proporzioni della prima pagina: con la pagina
+         adattata per intero non resta spazio vuoto e non c'e' nulla da
+         scorrere. Si sfoglia una pagina alla volta. -->
+    <div class="pdf-viewer__frame" :style="frameStyle">
+      <!-- pdf.js vuole un contenitore posizionato in modo assoluto -->
       <div
         ref="containerEl"
         class="pdf-viewer__container"
         tabindex="0"
         :aria-label="t('pdf.document', { title })"
+        @keydown="onKeydown"
+        @touchstart.passive="onTouchStart"
+        @touchend="onTouchEnd"
       >
         <div ref="viewerEl" class="pdfViewer" />
       </div>
+
+      <v-btn
+        v-if="ready && page > 1"
+        :icon="mdiChevronLeft"
+        class="pdf-viewer__turn pdf-viewer__turn--prev"
+        variant="flat"
+        :aria-label="t('pdf.previousPage')"
+        @click="goToPage(page - 1)"
+      />
+      <v-btn
+        v-if="ready && page < numPages"
+        :icon="mdiChevronRight"
+        class="pdf-viewer__turn pdf-viewer__turn--next"
+        variant="flat"
+        :aria-label="t('pdf.nextPage')"
+        @click="goToPage(page + 1)"
+      />
 
       <div v-if="error" class="pdf-viewer__error">
         <p class="mb-4">
@@ -172,12 +194,12 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  mdiArrowExpandHorizontal,
   mdiChevronDown,
   mdiChevronLeft,
   mdiChevronRight,
   mdiChevronUp,
   mdiDownload,
+  mdiFitToPageOutline,
   mdiFullscreen,
   mdiFullscreenExit,
   mdiMinus,
@@ -215,6 +237,15 @@ const query = ref('')
 const matches = reactive({ current: 0, total: 0 })
 const isFullscreen = ref(false)
 const fullscreenSupported = ref(false)
+// larghezza / altezza della prima pagina (A4 verticale finche' non si sa)
+const pageRatio = ref(1 / Math.SQRT2)
+
+// spazio attorno alla pagina dentro il riquadro, in px
+const FRAME_PADDING = 24
+
+const frameStyle = computed(() => (isFullscreen.value
+  ? {}
+  : { aspectRatio: `${pageRatio.value}`, '--frame-padding': `${FRAME_PADDING}px` }))
 
 const fileName = computed(() => props.src.split('/').pop())
 
@@ -235,7 +266,7 @@ async function setup() {
   pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
   globalThis.pdfjsLib = pdfjsLib
 
-  const { EventBus, LinkTarget, PDFFindController, PDFLinkService, PDFViewer } = await import('pdfjs-dist/web/pdf_viewer.mjs')
+  const { EventBus, LinkTarget, PDFFindController, PDFLinkService, PDFViewer, ScrollMode, SpreadMode } = await import('pdfjs-dist/web/pdf_viewer.mjs')
 
   eventBus = new EventBus()
   linkService = new PDFLinkService({
@@ -250,12 +281,18 @@ async function setup() {
     eventBus,
     linkService,
     findController,
+    // senza i bordi, pdf.js non riserva 40px di margine laterale quando
+    // adatta la pagina: su mobile fa la differenza
+    removePageBorders: true,
   })
   linkService.setViewer(viewer)
 
   eventBus.on('pagesinit', () => {
     numPages.value = viewer.pagesCount
-    viewer.currentScaleValue = 'page-width'
+    // una pagina alla volta, adattata per intero: niente scorrimento
+    viewer.scrollMode = ScrollMode.PAGE
+    viewer.spreadMode = SpreadMode.NONE
+    fitPage()
   })
   eventBus.on('pagechanging', ({ pageNumber }) => {
     page.value = pageNumber
@@ -300,6 +337,9 @@ async function load(src) {
 
   try {
     pdfDocument = await loadingTask.promise
+    const firstPage = await pdfDocument.getPage(1)
+    const { width, height } = firstPage.getViewport({ scale: 1 })
+    pageRatio.value = width / height
     viewer.setDocument(pdfDocument)
     linkService.setDocument(pdfDocument, null)
     ready.value = true
@@ -346,8 +386,50 @@ function zoom(direction) {
   }
 }
 
-function fitWidth() {
-  viewer.currentScaleValue = 'page-width'
+function fitPage() {
+  viewer.currentScaleValue = 'page-fit'
+}
+
+// Frecce e Pagina su/giu' sfogliano il documento quando ha il focus
+function onKeydown(event) {
+  if (!ready.value) {
+    return
+  }
+  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)) {
+    event.preventDefault()
+    goToPage(page.value + 1)
+  } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) {
+    event.preventDefault()
+    goToPage(page.value - 1)
+  } else if (event.key === 'Home') {
+    event.preventDefault()
+    goToPage(1)
+  } else if (event.key === 'End') {
+    event.preventDefault()
+    goToPage(numPages.value)
+  }
+}
+
+// Su touch screen si sfoglia con uno swipe orizzontale
+let touchStart = null
+
+function onTouchStart(event) {
+  touchStart = event.touches.length === 1
+    ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+    : null
+}
+
+function onTouchEnd(event) {
+  if (!touchStart || !ready.value) {
+    return
+  }
+  const dx = event.changedTouches[0].clientX - touchStart.x
+  const dy = event.changedTouches[0].clientY - touchStart.y
+  touchStart = null
+  // solo gesti chiaramente orizzontali, e non mentre la pagina e' ingrandita
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && viewer.currentScaleValue === 'page-fit') {
+    goToPage(page.value + (dx < 0 ? 1 : -1))
+  }
 }
 
 // type '' = nuova ricerca (mentre si scrive), 'again' = risultato successivo
@@ -380,7 +462,7 @@ function onFullscreenChange() {
   // la larghezza cambia: la pagina si riadatta
   requestAnimationFrame(() => {
     if (viewer && ready.value) {
-      viewer.currentScaleValue = 'page-width'
+      fitPage()
     }
   })
 }
@@ -502,19 +584,66 @@ onBeforeUnmount(() => {
 
 .pdf-viewer__frame {
   position: relative;
-  height: 80vh;
-  min-height: 420px;
+  width: 100%;
+  max-height: 80vh;
+  min-height: 200px;
+  margin: 0 auto;
 }
 
 .pdf-viewer--fullscreen .pdf-viewer__frame {
   flex: 1;
   height: auto;
+  max-height: none;
 }
 
+/* Il margine grigio attorno alla pagina e' lo spazio fra riquadro e
+   contenitore: pdf.js adatta la pagina al contenitore, quindi ci sta
+   sempre per intero. */
 .pdf-viewer__container {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--frame-padding, 24px) / 2);
+  /* scorre solo se la pagina viene ingrandita oltre il riquadro */
   overflow: auto;
+}
+
+.pdf-viewer--fullscreen .pdf-viewer__container {
+  inset: 12px;
+}
+
+/* in modalita' pagina singola la pagina sta al centro del riquadro */
+.pdf-viewer__container :deep(.pdfViewer) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.pdf-viewer__container :deep(.pdfViewer .page) {
+  margin: 0 auto;
+}
+
+.pdf-viewer__turn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: #fff !important;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.pdf-viewer__turn:hover,
+.pdf-viewer__turn:focus-visible {
+  opacity: 1;
+}
+
+.pdf-viewer__turn--prev {
+  left: 8px;
+}
+
+.pdf-viewer__turn--next {
+  right: 8px;
 }
 
 .pdf-viewer__container:focus-visible {
@@ -544,8 +673,9 @@ onBeforeUnmount(() => {
     flex: 1;
   }
 
-  .pdf-viewer__frame {
-    height: 70vh;
+  .pdf-viewer__turn {
+    width: 36px !important;
+    height: 36px !important;
   }
 }
 </style>
