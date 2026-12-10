@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # Dipendenze npm: una PR a settimana che raccoglie patch e minor, e PR
+  # separate per i major, da guardare una per una.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Vuetify 4 cambia griglia, breakpoint e tipografia: il passaggio va
+      # fatto a mano (vedi Improvement_analysis.md, sezione 6)
+      - dependency-name: vuetify
+        update-types:
+          - version-update:semver-major
+
+  # Action usate in .github/workflows: sono fissate allo SHA, Dependabot
+  # aggiorna SHA e commento con la versione.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
