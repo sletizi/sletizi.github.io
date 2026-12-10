@@ -33,6 +33,19 @@
         <div class="tagcloud-wrapper">
           <span ref="cloudEl" class="tagcloud" />
         </div>
+        <!-- un contenuto che si muove da solo deve potersi fermare (WCAG 2.2.2) -->
+        <div class="d-flex justify-center">
+          <v-btn
+            v-if="cloudReady"
+            :icon="cloudPaused ? mdiPlay : mdiPause"
+            variant="text"
+            size="small"
+            color="grey-darken-2"
+            :aria-label="cloudPaused ? t('techSkills.resumeCloud') : t('techSkills.pauseCloud')"
+            :title="cloudPaused ? t('techSkills.resumeCloud') : t('techSkills.pauseCloud')"
+            @click="toggleCloud"
+          />
+        </div>
       </v-col>
 
       <!-- DESTRA: la citazione -->
@@ -52,6 +65,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
+import { mdiPause, mdiPlay } from '@mdi/js'
 import SectionTitle from '@/components/SectionTitle.vue'
 import powerbi from '@/assets/techs/powerbi.png'
 import git from '@/assets/techs/git.png'
@@ -79,7 +93,18 @@ const TECH_SKILLS = [
 ]
 
 const cloudEl = ref(null)
+const cloudReady = ref(false)
+const cloudPaused = ref(false)
 let cloud = null
+
+function toggleCloud() {
+  if (cloudPaused.value) {
+    cloud.resume()
+  } else {
+    cloud.pause()
+  }
+  cloudPaused.value = !cloudPaused.value
+}
 
 onMounted(async () => {
   // https://github.com/cong-min/TagCloud - sfera 3D in CSS transform.
@@ -109,11 +134,10 @@ onMounted(async () => {
 
   // maxSpeed accetta solo 'slow' | 'normal' | 'fast' (0.5 | 1 | 2): 'fast'
   // era il doppio, qui la alzo solo del 40%. Con "riduci movimento" attivo
-  // la sfera resta ferma.
-  cloud.maxSpeed = reduceMotion ? 0 : 1.4
-  if (reduceMotion) {
-    cloud.pause()
-  }
+  // nel sistema la sfera gira piano invece di fermarsi; in ogni caso il
+  // pulsante sotto la mette in pausa.
+  cloud.maxSpeed = reduceMotion ? 0.5 : 1.4
+  cloudReady.value = true
 })
 
 onBeforeUnmount(() => {
