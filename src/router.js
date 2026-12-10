@@ -1,53 +1,48 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
-import Home from "./views/Home.vue";
+import Home from './views/Home.vue'
 
-// Rotte secondarie caricate on demand: tengono fuori dal bundle iniziale
-// dipendenze pesanti come il viewer PDF della pagina progetti.
-const About = () => import(/* webpackChunkName: "about" */ "./views/About.vue");
-const Projects = () => import(/* webpackChunkName: "projects" */ "./views/Projects.vue");
+// Le pagine secondarie si caricano on demand: tengono fuori dal bundle
+// iniziale il codice della timeline, della sfera dei tag e dei progetti.
+const About = () => import('./views/About.vue')
+const Projects = () => import('./views/Projects.vue')
+const NotFound = () => import('./views/NotFound.vue')
 
-Vue.use(VueRouter);
+export const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: Home,
+  },
+  {
+    path: '/about',
+    name: 'about',
+    component: About,
+  },
+  {
+    // /projects mostra il primo progetto, /projects/<id> quello indicato
+    path: '/projects/:id?',
+    name: 'projects',
+    component: Projects,
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: NotFound,
+  },
+]
 
-
-export default new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL || "/",
-  routes: [
-    {
-      path: "/",
-      name: "home",
-      component: Home,
-      meta: {
-        title: 'Simone Letizi personal website - Home page',
-        metaTags: [
-          {
-            name: 'description',
-            content: 'Experiences, Skills'
-          },
-          {
-            property: 'og:description',
-            content: 'Experiences, Skills'
-          },
-          {
-            name: 'og:image',
-            content: '@/assets/logos/logo.png'
-          }
-        ]
-      },
-    },
-    {
-      path: "/about",
-      name: "about",
-      component: About
-    },
-    {
-      path: "/projects",
-      name: "projects",
-      component: Projects
-    }
-  ], scrollBehavior(_to, _from, _savedPosition) {
-    // Riporta sempre in cima alla pagina
-    return { x: 0, y: 0 };
+export function scrollBehavior(to, from, savedPosition) {
+  if (savedPosition) {
+    return savedPosition
   }
-});
+
+  if (to.hash) {
+    return { el: to.hash, behavior: 'smooth' }
+  }
+
+  // Cambiare progetto dalle tab non deve far saltare la pagina in cima
+  if (to.name === 'projects' && from.name === 'projects') {
+    return false
+  }
+
+  return { top: 0 }
+}

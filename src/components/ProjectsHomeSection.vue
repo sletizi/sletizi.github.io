@@ -1,126 +1,109 @@
 <template>
-     <v-container class="text-center">
-          <h2 class="display-2 font-weight-bold mb-3 text-uppercase">{{ $t('projectsSection.title') }}</h2>
+  <v-container class="text-center py-12">
+    <section-title :title="t('projectsSection.title')" />
 
-          <v-responsive
-            class="mx-auto mb-12"
-            width="56"
+    <v-row justify="center">
+      <v-col
+        v-for="project in showcase"
+        :key="project.id"
+        cols="12"
+        md="6"
+      >
+        <v-card
+          class="d-flex flex-column mx-auto text-center project-card"
+          height="100%"
+          max-width="520"
+          color="grey-lighten-5"
+          elevation="12"
+        >
+          <div class="pt-10 pb-4">
+            <v-avatar class="elevation-12" size="160" color="white">
+              <v-img :src="project.logoUrl" :alt="t('projectsSection.logoAlt', { name: project.name })" />
+            </v-avatar>
+          </div>
+
+          <v-card-title class="font-weight-black text-uppercase">
+            <h3 class="text-h6 font-weight-black">
+              {{ project.name }}
+            </h3>
+          </v-card-title>
+
+          <v-card-subtitle class="card-subtitle">
+            {{ t('projectsSection.techLabel', { tech: t('projects.' + project.id + '.techDescription') }) }}
+          </v-card-subtitle>
+
+          <v-card-text class="text-subtitle-1 flex-grow-1 text-left">
+            <div v-html="sanitizeHtml(t('projects.' + project.id + '.shortDescription'))" />
+          </v-card-text>
+
+          <div
+            v-if="project.collaborators.length"
+            class="text-caption text-grey-darken-2 px-4 pb-3"
           >
-            <v-divider class="mb-1"></v-divider>
+            <v-icon :icon="mdiAccountGroup" size="x-small" class="mr-1" />
+            {{ t('projectsSection.collaborators', { names: project.collaborators.join(', ') }) }}
+          </div>
 
-            <v-divider></v-divider>
-          </v-responsive>
-
-          <v-row justify="center">
-            <v-col
-              v-for="project in projects"
-              :key="project.name"
-              cols="12"
-              md="6"
+          <v-card-actions class="justify-center flex-wrap pb-8">
+            <v-btn
+              :to="`/projects/${project.id}/`"
+              variant="flat"
+              color="primary"
+              :append-icon="mdiArrowRight"
             >
-              <v-card
-                class="d-flex flex-column mx-auto text-center"
-                height="100%"
-                max-width="520"
-                color="grey lighten-5"
-                elevation="12"
-                shaped
-              >
-                <div class="pt-10 pb-4">
-                  <v-avatar class="elevation-12" size="160">
-                    <v-img
-                      contain
-                      :src="logoOf(project)"
-                      :alt="project.name"
-                    />
-                  </v-avatar>
-                </div>
-
-                <v-card-title class="justify-center font-weight-black text-uppercase">
-                  {{ project.name }}
-                </v-card-title>
-
-                <v-card-subtitle>
-                  {{ $t('projectsSection.techLabel', { tech: $t('projects.' + project.id + '.techDescription') }) }}
-                </v-card-subtitle>
-
-                <v-card-text
-                  class="subtitle-1 flex-grow-1"
-                  v-html="sanitizeHtml($t('projects.' + project.id + '.shortDescription'))"
-                ></v-card-text>
-
-                <div
-                  v-if="project.collaborators && project.collaborators.length"
-                  class="caption grey--text text--darken-1 px-4 pb-3"
-                >
-                  <v-icon x-small class="mr-1">mdi-account-group</v-icon>
-                  {{ $t('projectsSection.collaborators', { names: project.collaborators.join(', ') }) }}
-                </div>
-
-                <v-card-actions class="justify-center pb-8">
-                  <v-btn
-                    v-if="project.github"
-                    :href="project.github"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    outlined
-                    color="grey darken-1"
-                  >
-                    <v-icon left>{{ repoIcon(project.github) }}</v-icon>
-                    {{ repoLabel(project.github) }}
-                  </v-btn>
-                </v-card-actions>
-              </v-card>
-            </v-col>
-
-          </v-row>
-          <br>
-          <v-btn
-                color="grey"
-                to="/projects"
-                outlined
-                large
-            >
-                <span class="grey--text text--darken-1 font-weight-bold">
-                  {{ $t('projectsSection.cta') }}
-                </span>
+              {{ t('projectsSection.details') }}
             </v-btn>
-        </v-container>
+            <v-btn
+              v-if="project.github"
+              :href="project.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outlined"
+              color="grey-darken-2"
+              :prepend-icon="isGitlab(project.github) ? mdiGitlab : mdiGithub"
+            >
+              {{ isGitlab(project.github) ? t('projectsSection.viewOnGitLab') : t('projectsSection.viewOnGitHub') }}
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-col>
+    </v-row>
+
+    <v-btn
+      color="grey-darken-2"
+      to="/projects/"
+      variant="outlined"
+      size="large"
+      class="mt-8 font-weight-bold"
+    >
+      {{ t('projectsSection.cta') }}
+    </v-btn>
+  </v-container>
 </template>
 
-<script>
-import projectsData from '@/data/projects.json';
-import { sanitizeHtml } from '@/utils/sanitizeHtml';
+<script setup>
+import { useI18n } from 'vue-i18n'
+import { mdiAccountGroup, mdiArrowRight, mdiGithub, mdiGitlab } from '@mdi/js'
+import SectionTitle from '@/components/SectionTitle.vue'
+import { findProject, isGitlab } from '@/data/projects'
+import { sanitizeHtml } from '@/utils/sanitizeHtml'
 
-// I progetti da mettere in vetrina sulla home: la struttura (logo, repo)
-// arriva da projects.json e i testi dalle traduzioni, cosi' restano
-// allineati alla pagina Progetti.
-const IN_VETRINA = ['spotistats', 'scanbage'];
+const { t } = useI18n()
 
-export default {
-    computed: {
-        projects() {
-            return IN_VETRINA
-                .map(id => projectsData.find(project => project.id === id))
-                .filter(Boolean)
-        }
-    },
-    methods: {
-        sanitizeHtml,
-        logoOf(project) {
-            return require(`../assets/projects_logos/${project.logo_file}`)
-        },
-        isGitlab(url) {
-            return url.includes('gitlab')
-        },
-        repoIcon(url) {
-            return this.isGitlab(url) ? 'mdi-gitlab' : 'mdi-github'
-        },
-        repoLabel(url) {
-            return this.isGitlab(url)
-                ? this.$t('projectsSection.viewOnGitLab')
-                : this.$t('projectsSection.viewOnGitHub')
-        }
-    }
-}
+// I progetti in vetrina sulla home: struttura da projects.json, testi
+// dalle traduzioni, cosi' restano allineati alla pagina Progetti.
+const SHOWCASE = ['spotistats', 'scanbage']
+
+const showcase = SHOWCASE.map(findProject).filter(Boolean)
 </script>
+
+<style scoped>
+.project-card {
+  border-radius: 24px 0 !important;
+}
+
+/* v-card-subtitle di Vuetify 3 tronca su una riga */
+.card-subtitle {
+  white-space: normal;
+}
+</style>

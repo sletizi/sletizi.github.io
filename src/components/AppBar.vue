@@ -1,141 +1,117 @@
 <template>
-  <nav>
-    <v-app-bar>
-      <v-toolbar-title>
-        <v-avatar
-          class="mr-3 ma-2"
-          color="grey lighten-5"
-          size="60"
-          style="overflow: hidden; aspect-ratio: 1/1;"
-        >
-        <v-img
-          cover
+  <v-app-bar flat border="b">
+    <router-link
+      to="/"
+      class="logo-link ml-3"
+      :aria-label="t('nav.homeLogo')"
+      @click="spinLogo"
+    >
+      <v-avatar color="grey-lighten-5" size="56">
+        <img
           src="../assets/logos/logo.webp"
-          :class="{ 'rotate-logo': logoRotation }"
-          @click="goHome"
-          style="max-height: 50px; cursor: pointer;"
-        ></v-img>
-        </v-avatar>
-      </v-toolbar-title>
-
-      <v-spacer></v-spacer>
-
-      <!-- DESKTOP NAV -->
-      <v-toolbar-items class="hidden-sm-and-down">
-        <v-btn
-          v-for="item in navItems"
-          :key="item.icon"
-          :href="item.href && !item.to ? item.href : undefined"
-          :target="item.target || null"
-          :rel="item.rel || null"
-          text
-          @click="handleClick($event, item)"
-
+          alt=""
+          width="50"
+          height="50"
+          :class="['logo-img', { 'rotate-logo': logoRotation }]"
         >
-          <v-icon left>{{ item.icon }}</v-icon>
-          {{ item.title }}
-        </v-btn>
-      </v-toolbar-items>
+      </v-avatar>
+    </router-link>
 
-      <!-- TOGGLE LINGUA: sempre visibile, desktop e mobile -->
-      <language-switcher class="ml-4 mr-1" />
+    <v-spacer />
 
-      <!-- MOBILE NAV -->
-      <v-menu v-if="onMobile" class="hidden-md-and-up" left bottom>
-        <template v-slot:activator="{ on }">
-          <v-btn icon v-on="on">
-            <v-icon>mdi-menu</v-icon>
-          </v-btn>
-        </template>
-        <v-list>
-          <v-list-item
-            v-for="item in navItems"
-            :key="item.icon"
-            :href="item.href && !item.to ? item.href : undefined"
-            :target="item.target || null"
-            :rel="item.rel || null"
-            @click="handleClick($event, item)"
-            >
-            <v-list-item-title>{{ item.title }}</v-list-item-title>
-          </v-list-item>
-        </v-list>
-      </v-menu>
-    </v-app-bar>
-  </nav>
+    <!-- DESKTOP: link veri, cosi' funzionano tasto centrale e "apri in
+         nuova scheda", e i crawler li seguono -->
+    <nav class="d-none d-md-flex" :aria-label="t('nav.label')">
+      <v-btn
+        v-for="item in navItems"
+        :key="item.key"
+        :to="item.to"
+        :href="item.href"
+        :prepend-icon="item.icon"
+        variant="text"
+        height="64"
+        @click="item.onClick"
+      >
+        {{ item.title }}
+      </v-btn>
+    </nav>
+
+    <!-- TOGGLE LINGUA: sempre visibile, desktop e mobile -->
+    <language-switcher class="ml-4 mr-2" />
+
+    <!-- MOBILE -->
+    <v-menu location="bottom end">
+      <template #activator="{ props }">
+        <v-btn
+          class="d-md-none"
+          :icon="mdiMenu"
+          :aria-label="t('nav.openMenu')"
+          v-bind="props"
+        />
+      </template>
+      <v-list nav :aria-label="t('nav.label')">
+        <v-list-item
+          v-for="item in navItems"
+          :key="item.key"
+          :to="item.to"
+          :href="item.href"
+          :prepend-icon="item.icon"
+          :title="item.title"
+          @click="item.onClick"
+        />
+      </v-list>
+    </v-menu>
+  </v-app-bar>
 </template>
 
-<script>
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+<script setup>
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useGoTo } from 'vuetify'
+import { mdiAccount, mdiBrush, mdiEmail, mdiHome, mdiMenu } from '@mdi/js'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
-export default {
-  components: {
-    'language-switcher': LanguageSwitcher
-  },
-  data() {
-    return {
-      logoRotation: false
-    };
-  },
-  computed: {
-    onMobile() {
-      return this.$vuetify.breakpoint.smAndDown;
-    },
-    // computed e non data: cosi' le voci si ritraducono da sole quando
-    // cambia la lingua
-    navItems() {
-      return [
-        {
-          icon: "mdi-home",
-          title: this.$t('nav.home'),
-          to: () => this.navigateIfNeeded('/'),
-        },
-        {
-          icon: "mdi-account",
-          title: this.$t('nav.about'),
-          to: () => this.navigateIfNeeded('/about'),
-        },
-        {
-          icon: "mdi-brush",
-          title: this.$t('nav.projects'),
-          to: () => this.navigateIfNeeded('/projects'),
-        },
-        {
-          icon: "mdi-email",
-          title: this.$t('nav.contacts'),
-          to: () => this.$vuetify.goTo('#contact_me'),
-          href: "#contact_me"
-        }
-      ];
-    }
-  },
-  methods: {
-    navigateIfNeeded(path) {
-      if (this.$route.path !== path) {
-        this.$router.push(path);
-      }
-    },
-    goHome() {
-      this.logoRotation = true;
-      setTimeout(() => {
-        this.logoRotation = false;
-        if (this.$route.path !== '/') {
-          this.$router.replace('/');
-        }
-      }, 600); // durata identica all’animazione CSS
-    },
-    handleClick(event, item) {
-      if (item.to && typeof item.to === 'function') {
-        event.preventDefault(); // blocca solo la navigazione se c'è una funzione
-        item.to();
-      }
-      // altrimenti lascia agire href normalmente
-    }
+const { t } = useI18n()
+const goTo = useGoTo()
 
-  }
-};
+const logoRotation = ref(false)
+
+function spinLogo() {
+  logoRotation.value = true
+  // durata identica all'animazione CSS
+  setTimeout(() => { logoRotation.value = false }, 600)
+}
+
+function scrollToContacts(event) {
+  event.preventDefault()
+  goTo('#contact_me')
+}
+
+// computed: le voci si ritraducono da sole quando cambia la lingua
+const navItems = computed(() => [
+  { key: 'home', icon: mdiHome, title: t('nav.home'), to: '/' },
+  { key: 'about', icon: mdiAccount, title: t('nav.about'), to: '/about/' },
+  { key: 'projects', icon: mdiBrush, title: t('nav.projects'), to: '/projects/' },
+  // i contatti stanno nel footer, presente in ogni pagina
+  { key: 'contacts', icon: mdiEmail, title: t('nav.contacts'), href: '#contact_me', onClick: scrollToContacts },
+])
 </script>
 
 <style scoped>
+.logo-link {
+  display: inline-flex;
+  border-radius: 50%;
+}
+
+.logo-link:focus-visible {
+  outline: 2px solid #466a7a;
+  outline-offset: 3px;
+}
+
+.logo-img {
+  object-fit: cover;
+}
+
 .rotate-logo {
   animation: rotate 0.6s ease-in-out;
 }
@@ -144,6 +120,7 @@ export default {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

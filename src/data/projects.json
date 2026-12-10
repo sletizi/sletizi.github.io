@@ -1,12 +1,11 @@
 [
     {
-        "id":"spotistats",
+        "id": "spotistats",
         "date": 2023,
-        "name":"SpotiStats",
-        "logo_file":"logo_spotistats.webp",
-        "pdf":"",
-        "base64PDF":null,
-        "techs":[
+        "name": "SpotiStats",
+        "logo_file": "logo_spotistats.webp",
+        "pdf": "",
+        "techs": [
             "PowerBI",
             "DuckDB",
             "dbt",
@@ -14,9 +13,9 @@
             "MinIO",
             "Postgres"
         ],
-        "collaborators":[],
-        "github":"https://github.com/sletizi/spotidata",
-        "screenshots":[
+        "collaborators": [],
+        "github": "https://github.com/sletizi/spotidata",
+        "screenshots": [
             "spotistats_1.webp",
             "spotistats_2.webp",
             "spotistats_3.webp",
@@ -24,29 +23,27 @@
         ]
     },
     {
-        "id":"powerbi-guide",
+        "id": "powerbi-guide",
         "date": 2025,
-        "name":"Power BI Guide",
-        "logo_file":"logo_pbi_guide.webp",
-        "pdf":"",
-        "base64PDF":null,
-        "techs":[
+        "name": "Power BI Guide",
+        "logo_file": "logo_pbi_guide.webp",
+        "pdf": "",
+        "techs": [
             "PowerBI",
             "DAX",
             "M"
         ],
-        "collaborators":[],
-        "github":"https://github.com/sletizi/PowerBiGuide",
-        "screenshots":[]
+        "collaborators": [],
+        "github": "https://github.com/sletizi/PowerBiGuide",
+        "screenshots": []
     },
     {
-        "id":"scanbage",
+        "id": "scanbage",
         "date": 2020,
-        "name":"Scanbage",
-        "logo_file":"logo_scanbage.webp",
-        "pdf":"scanbage.pdf",
-        "base64PDF":null,
-        "techs":[
+        "name": "Scanbage",
+        "logo_file": "logo_scanbage.webp",
+        "pdf": "scanbage.pdf",
+        "techs": [
             "Vue",
             "Vuetify",
             "Javascript",
@@ -54,9 +51,13 @@
             "Mongodb",
             "express"
         ],
-        "collaborators":["Andrea Petreti","Gianluca Aguzzi","Marta Luffarelli"],
-        "github":"https://gitlab.com/gianluca.aguzzi/asw-19-project",
-        "screenshots":[
+        "collaborators": [
+            "Andrea Petreti",
+            "Gianluca Aguzzi",
+            "Marta Luffarelli"
+        ],
+        "github": "https://gitlab.com/gianluca.aguzzi/asw-19-project",
+        "screenshots": [
             "scanbage-pic1.webp",
             "scanbage-pic2.webp",
             "scanbage-pic3.webp",
@@ -65,53 +66,57 @@
         ]
     },
     {
-        "id":"intelliserra",
+        "id": "intelliserra",
         "date": 2020,
-        "name":"IntelliSerra",
-        "logo_file":"logo_iserra.webp",
-        "pdf":"intelliserra.pdf",
-        "base64PDF":null,
-        "techs":[
+        "name": "IntelliSerra",
+        "logo_file": "logo_iserra.webp",
+        "pdf": "intelliserra.pdf",
+        "techs": [
             "Scala",
             "Akka",
             "Prolog"
         ],
-        "collaborators":["Ylenia Battistini","Marta Luffarelli","Andrea Petreti"],
-        "github":"https://github.com/moneletizi94/IntelliSerra",
-        "screenshots":["intelliserra.webp","intelliserra2.webp"]
+        "collaborators": [
+            "Ylenia Battistini",
+            "Marta Luffarelli",
+            "Andrea Petreti"
+        ],
+        "github": "https://github.com/moneletizi94/IntelliSerra",
+        "screenshots": [
+            "intelliserra.webp",
+            "intelliserra2.webp"
+        ]
     },
     {
-        "id":"covid-papers",
+        "id": "covid-papers",
         "date": 2020,
-        "name":"COVID papers analysis",
-        "logo_file":"logo_covid_paper_analysis.png",
-        "pdf":"covid_papers_analysis.pdf",
-        "base64PDF":null,
-        "techs":[
+        "name": "COVID papers analysis",
+        "logo_file": "logo_covid_paper_analysis.png",
+        "pdf": "covid_papers_analysis.pdf",
+        "techs": [
             "Spark",
             "Scala",
             "Hadoop",
             "Tableau"
         ],
-        "collaborators":[],
-        "github":"https://gitlab.com/moneletizi/covid-papers-analysis",
-        "screenshots":[]
+        "collaborators": [],
+        "github": "https://gitlab.com/moneletizi/covid-papers-analysis",
+        "screenshots": []
     },
     {
-        "id":"fuoriclasse",
+        "id": "fuoriclasse",
         "date": 2018,
-        "name":"FUORICLASSE",
-        "logo_file":"logo_fuoriclasse.webp",
-        "pdf":"fuoriclasse.pdf",
-        "base64PDF":null,
-        "techs":[
+        "name": "FUORICLASSE",
+        "logo_file": "logo_fuoriclasse.webp",
+        "pdf": "fuoriclasse.pdf",
+        "techs": [
             "Android",
             "SQL",
             "Java",
             "Spring"
         ],
-        "collaborators":[],
-        "github":"",
-        "screenshots":[]
+        "collaborators": [],
+        "github": "",
+        "screenshots": []
     }
 ]

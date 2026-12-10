@@ -6,6 +6,13 @@ export default {
     about: 'Su di me',
     projects: 'Progetti',
     contacts: 'Contatti',
+    label: 'Navigazione principale',
+    openMenu: 'Apri il menu',
+    homeLogo: 'Simone Letizi, torna alla home',
+  },
+
+  a11y: {
+    skipToContent: 'Vai al contenuto',
   },
 
   language: {
@@ -37,6 +44,11 @@ export default {
     data: 'Lavorare con i dati mi appassiona: credo nel loro potere di raccontare la realtà, di smentire le opinioni e fare luce sui fenomeni.',
     teaching: 'Mi affascina il mondo dell’insegnamento e della formazione. Trovo stimolante e avvincente prendersi cura della formazione di coloro che saranno la nuova generazione di innovatori, oltre che cittadini del mondo.',
     cta: 'Scopri di più',
+    photoAlt: 'Ritratto di Simone Letizi',
+  },
+
+  personalInfo: {
+    photoAlt: 'Simone Letizi in bianco e nero',
   },
 
   interests: {
@@ -78,6 +90,7 @@ export default {
     today: 'oggi',
     empty: 'Nessun percorso selezionato.',
     showAll: 'Mostra tutto',
+    filterLabel: 'Filtra il percorso',
     actionFigureAlt: 'Action figure di Simone Letizi',
     tracks: {
       data: 'Data Engineering',
@@ -144,6 +157,7 @@ export default {
   myLife: {
     title: 'La mia vita',
     subtitle: 'Non solo programmazione',
+    alt: '{caption} — foto scattata a {place}',
     pictures: {
       'monte-nerone': '⛰️ ⛺ 🔥',
       'molveno-bike': '🚴‍♂️',
@@ -167,13 +181,17 @@ export default {
     viewOnGitHub: 'Vedi su GitHub',
     viewOnGitLab: 'Vedi su GitLab',
     cta: 'Visualizza tutti i progetti',
+    details: 'Dettagli',
+    logoAlt: 'Logo del progetto {name}',
   },
 
   projectsPage: {
     collaborators: 'Realizzato insieme a: {names}',
     report: 'Report',
-    pageNumberLabel: 'Numero pagina',
-    pageOf: '{page} di {total}',
+    tabsLabel: 'Progetti',
+    techs: 'Tecnologie usate',
+    screenshots: 'Screenshot di {name}',
+    screenshotAlt: 'Screenshot {n} di {total} del progetto {name}',
     guideTitle: 'Power BI Guide',
     repository: 'Repository del progetto {name}',
   },
@@ -211,8 +229,37 @@ export default {
     },
   },
 
+  pdf: {
+    toolbar: 'Strumenti del documento {title}',
+    document: 'Documento {title}',
+    page: 'Pagina',
+    previousPage: 'Pagina precedente',
+    nextPage: 'Pagina successiva',
+    zoomIn: 'Ingrandisci',
+    zoomOut: 'Riduci',
+    fitWidth: 'Adatta alla larghezza',
+    search: 'Cerca nel documento',
+    matches: '{current} di {total}',
+    noMatches: 'Nessun risultato',
+    previousMatch: 'Risultato precedente',
+    nextMatch: 'Risultato successivo',
+    openNewTab: 'Apri il PDF in una nuova scheda',
+    download: 'Scarica il PDF',
+    fullscreen: 'Schermo intero',
+    exitFullscreen: 'Esci dallo schermo intero',
+    loading: 'Caricamento del documento',
+    error: 'Non è stato possibile mostrare il documento qui.',
+  },
+
+  notFound: {
+    title: 'Pagina non trovata',
+    text: 'La pagina che cerchi non esiste o è stata spostata.',
+    cta: 'Torna alla home',
+  },
+
   footer: {
     social: 'Connettiti con me sui social network',
+    profileOn: 'Il mio profilo {name}',
     madeBy: 'Made by myself with Vue.js and Vuetify',
   },
 }

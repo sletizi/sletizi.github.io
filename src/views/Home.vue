@@ -1,41 +1,36 @@
 <template>
-    <v-content>
-        <section id="hero">
-            <infographic/>
-        </section>  
-        <section id="about-me">
-            <about-container/>
-        </section>
-        <section
-            id="professional_interests"
-            class="grey lighten-3"
-        >
-            <professional-interests/>
-      </section>
-      <section>
-          <parallax/>
-      </section>
-      <section>
-          <projects/>
-      </section>    
-             
-   </v-content>      
+  <div>
+    <section id="hero">
+      <home-infographic-bar />
+    </section>
+    <section id="about-me">
+      <about-section />
+    </section>
+    <section id="professional_interests" class="bg-grey-lighten-3">
+      <professional-interest-home />
+    </section>
+    <section aria-hidden="true">
+      <parallax-scroll-image />
+    </section>
+    <section>
+      <projects-home-section />
+    </section>
+  </div>
 </template>
 
-<script>
-import AboutComp from '@/components/About'
-import HomeInfographicBar from '../components/HomeInfographicBar'
-import ProfessionalInterests from '../components/ProfessionalInterestHome'
-import Parallax from '../components/ParallaxScrollImage'
-import ProjectsSection from '../components/ProjectsHomeSection'
+<script setup>
+import { useI18n } from 'vue-i18n'
+import AboutSection from '@/components/About.vue'
+import HomeInfographicBar from '@/components/HomeInfographicBar.vue'
+import ParallaxScrollImage from '@/components/ParallaxScrollImage.vue'
+import ProfessionalInterestHome from '@/components/ProfessionalInterestHome.vue'
+import ProjectsHomeSection from '@/components/ProjectsHomeSection.vue'
+import { usePageHead } from '@/composables/usePageHead'
 
-export default {
-    components:{
-        'about-container' : AboutComp,
-        'infographic' : HomeInfographicBar,
-        'professional-interests' : ProfessionalInterests,
-        'parallax' : Parallax,
-        'projects' : ProjectsSection,
-    }
-}
+const { t } = useI18n()
+
+usePageHead(() => ({
+  description: t('meta.siteDescription'),
+  path: '/',
+}))
 </script>
