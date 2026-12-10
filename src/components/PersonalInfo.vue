@@ -28,7 +28,8 @@ const { t } = useI18n()
 
 .personal-info__text {
   font-family: 'Merriweather', serif;
-  font-weight: 400;
+  font-weight: 700;
+  text-align: center;
   font-size: clamp(2.5rem, 4.5vw, 5rem);
   line-height: 1.25;
 }

@@ -8,7 +8,7 @@ import '@fontsource/roboto/latin-300.css'
 import '@fontsource/roboto/latin-400.css'
 import '@fontsource/roboto/latin-500.css'
 import '@fontsource/roboto/latin-700.css'
-import '@fontsource/merriweather/latin-400.css'
+import '@fontsource/merriweather/latin-700.css'
 import '@fontsource/indie-flower/latin-400.css'
 
 import App from './App.vue'
