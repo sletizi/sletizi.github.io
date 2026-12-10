@@ -109,15 +109,4 @@ function change(locale) {
   height: 16px;
   width: auto;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .lang-flag {
-    transition: none;
-  }
-
-  .lang-flag:hover,
-  .lang-flag:focus-visible {
-    transform: none;
-  }
-}
 </style>

@@ -72,8 +72,6 @@ export default {
 
   techSkills: {
     title: 'Competenze tecniche',
-    pauseCloud: 'Ferma la rotazione',
-    resumeCloud: 'Riprendi la rotazione',
     quoteAlt: "Once you've worked as a software engineer long enough, you realize tools do not matter as much. Tools come and go. Things change. But fundamentals stay forever.",
   },
 

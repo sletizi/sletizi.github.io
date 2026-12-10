@@ -33,19 +33,6 @@
         <div class="tagcloud-wrapper">
           <span ref="cloudEl" class="tagcloud" />
         </div>
-        <!-- un contenuto che si muove da solo deve potersi fermare (WCAG 2.2.2) -->
-        <div class="d-flex justify-center">
-          <v-btn
-            v-if="cloudReady"
-            :icon="cloudPaused ? mdiPlay : mdiPause"
-            variant="text"
-            size="small"
-            color="grey-darken-2"
-            :aria-label="cloudPaused ? t('techSkills.resumeCloud') : t('techSkills.pauseCloud')"
-            :title="cloudPaused ? t('techSkills.resumeCloud') : t('techSkills.pauseCloud')"
-            @click="toggleCloud"
-          />
-        </div>
       </v-col>
 
       <!-- DESTRA: la citazione -->
@@ -65,7 +52,6 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
-import { mdiPause, mdiPlay } from '@mdi/js'
 import SectionTitle from '@/components/SectionTitle.vue'
 import powerbi from '@/assets/techs/powerbi.png'
 import git from '@/assets/techs/git.png'
@@ -93,18 +79,7 @@ const TECH_SKILLS = [
 ]
 
 const cloudEl = ref(null)
-const cloudReady = ref(false)
-const cloudPaused = ref(false)
 let cloud = null
-
-function toggleCloud() {
-  if (cloudPaused.value) {
-    cloud.resume()
-  } else {
-    cloud.pause()
-  }
-  cloudPaused.value = !cloudPaused.value
-}
 
 onMounted(async () => {
   // https://github.com/cong-min/TagCloud - sfera 3D in CSS transform.
@@ -115,8 +90,6 @@ onMounted(async () => {
     return
   }
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
   // i tag della sfera sono link veri: TagCloud li inserisce come HTML
   // (useHTML), e le stringhe sono tutte definite qui sopra
   const tags = TECH_SKILLS.map((skill) =>
@@ -126,18 +99,17 @@ onMounted(async () => {
   cloud = TagCloud(cloudEl.value, tags, {
     radius: smAndDown.value ? 110 : 150,
     maxSpeed: 'normal',
-    initSpeed: reduceMotion ? 'slow' : 'normal',
+    initSpeed: 'normal',
     direction: 135,
+    // la sfera gira sempre; passandoci sopra con il mouse segue il
+    // puntatore, e quando il mouse esce continua a girare (keep)
     keep: true,
     useHTML: true,
   })
 
   // maxSpeed accetta solo 'slow' | 'normal' | 'fast' (0.5 | 1 | 2): 'fast'
-  // era il doppio, qui la alzo solo del 40%. Con "riduci movimento" attivo
-  // nel sistema la sfera gira piano invece di fermarsi; in ogni caso il
-  // pulsante sotto la mette in pausa.
-  cloud.maxSpeed = reduceMotion ? 0.5 : 1.4
-  cloudReady.value = true
+  // era il doppio, qui la alzo solo del 40%
+  cloud.maxSpeed = 1.4
 })
 
 onBeforeUnmount(() => {

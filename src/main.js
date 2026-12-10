@@ -1,3 +1,5 @@
+// prima di tutto: le animazioni restano sempre attive (vedi il file)
+import './utils/alwaysAnimate'
 import { ViteSSG } from 'vite-ssg'
 
 // Font serviti dal sito stesso (niente Google Fonts): solo il sottoinsieme

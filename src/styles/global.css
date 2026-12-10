@@ -24,16 +24,26 @@
   outline: none;
 }
 
+/* Le animazioni del sito partono sempre, anche quando il sistema chiede
+   di ridurle (scelta voluta). Per la parte JavaScript vedi
+   src/utils/alwaysAnimate.js; qui si annullano le regole CSS di Vuetify
+   che con "riduci animazioni" spengono effetti visibili. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  /* scorrimento delle slide nei caroselli */
+  .v-window-x-transition-enter-active,
+  .v-window-x-transition-leave-active,
+  .v-window-x-reverse-transition-enter-active,
+  .v-window-x-reverse-transition-leave-active,
+  .v-window-y-transition-enter-active,
+  .v-window-y-transition-leave-active,
+  .v-window-y-reverse-transition-enter-active,
+  .v-window-y-reverse-transition-leave-active {
+    transition-duration: 0.3s;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* onda al clic sui pulsanti */
+  .v-ripple__animation--in {
+    transition-property: transform, opacity;
+    transition-duration: 0.25s, 0.1s;
   }
 }
