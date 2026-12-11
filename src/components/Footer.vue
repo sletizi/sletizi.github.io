@@ -21,6 +21,16 @@
     <div class="py-2 text-center text-body-2">
       {{ year }} — <strong>{{ t('footer.madeBy') }}</strong>
     </div>
+
+    <div class="px-4 pb-3 text-center text-caption text-medium-emphasis">
+      {{ t('footer.privacy') }}
+      <a
+        class="privacy-link"
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >{{ t('footer.privacyLink') }}</a>
+    </div>
   </v-footer>
 </template>
 
@@ -42,5 +52,9 @@ const socialAccounts = [
 <style scoped>
 .footer-top {
   background-color: #212121;
+}
+
+.privacy-link {
+  color: inherit;
 }
 </style>

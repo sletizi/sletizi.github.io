@@ -261,5 +261,7 @@ export default {
     social: 'Get connected with me on social networks',
     profileOn: 'My {name} profile',
     madeBy: 'Made by myself with Vue.js and Vuetify',
+    privacy: 'This site is hosted on GitHub Pages: GitHub may log visitors’ IP addresses.',
+    privacyLink: 'GitHub Privacy Statement',
   },
 }
