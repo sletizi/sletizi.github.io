@@ -219,7 +219,7 @@ const EXPERIENCES = [
     track: 'data',
     url: 'https://www.tuidi.ai/',
     from: new Date(2025, 9),
-    current: true,
+    to: new Date(2026, 9),
   },
   {
     id: 'nolfi-apolloni',
