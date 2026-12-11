@@ -1,40 +1,29 @@
 <template>
-    <v-content align="center">
-          <personal-info class="mb-4"/>
-          <career/>
-          <tech-skills/> 
-          <certifications/>   
-          <professional-interests/>
-          <my-life />
-    </v-content>  
+  <div>
+    <personal-info class="mb-4" />
+    <experiences-time-line />
+    <tech-skills />
+    <certifications />
+    <professional-interests-about />
+    <my-life />
+  </div>
 </template>
 
-<script>
-import PersonalInfo from '../components/PersonalInfo'
-import TechSkills from '../components/TechSkills'
-import ExperiencesTimeLIne from '../components/ExperiencesTimeLine'
-import MyLife from '../components/MyLife'
-import ProfessionalInterests from '../components/ProfessionalInterestsAbout'
-import Certifications from '../components/Certifications'
+<script setup>
+import { useI18n } from 'vue-i18n'
+import Certifications from '@/components/Certifications.vue'
+import ExperiencesTimeLine from '@/components/ExperiencesTimeLine.vue'
+import MyLife from '@/components/MyLife.vue'
+import PersonalInfo from '@/components/PersonalInfo.vue'
+import ProfessionalInterestsAbout from '@/components/ProfessionalInterestsAbout.vue'
+import TechSkills from '@/components/TechSkills.vue'
+import { usePageHead } from '@/composables/usePageHead'
 
-export default{
-    metaInfo() {
-        return {
-            title: this.$t('meta.about.title'),
-            meta: [{
-                vmid: 'description',
-                name: 'description',
-                content: this.$t('meta.about.description')
-            }]
-        }
-    },
-    components : {
-        'personal-info' : PersonalInfo,
-        'tech-skills' : TechSkills,
-        'career' : ExperiencesTimeLIne,
-        'my-life' : MyLife,
-        'professional-interests' : ProfessionalInterests,
-        'certifications':Certifications
-    }
-}
+const { t } = useI18n()
+
+usePageHead(() => ({
+  title: t('meta.about.title'),
+  description: t('meta.about.description'),
+  path: '/about',
+}))
 </script>

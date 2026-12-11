@@ -1,93 +1,58 @@
 <template>
- <v-container>
-          <h2 class="display-2 font-weight-bold mb-3 text-uppercase text-center">{{ $t('interests.title') }}</h2>
+  <v-container class="py-12">
+    <section-title :title="t('interests.title')" />
 
-          <v-responsive
-            class="mx-auto mb-12"
-            width="56"
-          >
-            <v-divider class="mb-1"></v-divider>
+    <v-row>
+      <v-col
+        v-for="interest in interests"
+        :key="interest.key"
+        cols="12"
+        md="4"
+      >
+        <img
+          :src="interest.image"
+          :alt="t('interests.alt.' + interest.key)"
+          class="interest-image mb-4"
+          width="400"
+          height="275"
+          loading="lazy"
+        >
 
-            <v-divider></v-divider>
-          </v-responsive>
-
-          <v-row>
-            <v-col
-              v-for="({ icon, title, alt }, i) in interests"
-              :key="i"
-              cols="12"
-              md="4"
-            >
-              <v-img
-                :src="icon"
-                :alt="alt"
-                class="mb-4"
-                height="275"
-                max-width="100%"
-              ></v-img>
-
-              <h3
-                class="font-weight-black mb-4 text-uppercase"
-                v-html="sanitizeHtml(title)"
-                align="center"
-              ></h3>
-              <!--
-              <div
-                class="title font-weight-light mb-5"
-                v-text="text"
-              ></div>
-
-              <v-btn
-                class="ml-n4 font-weight-black"
-                text
-              >
-                Continue Reading
-              </v-btn>-->
-            </v-col>
-          </v-row>
-        </v-container>
-   
+        <h3
+          class="font-weight-black mb-4 text-uppercase text-center"
+          v-html="sanitizeHtml(t('interests.' + interest.key))"
+        />
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
-<script>
-import { sanitizeHtml } from '@/utils/sanitizeHtml';
+<script setup>
+import { useI18n } from 'vue-i18n'
+import SectionTitle from '@/components/SectionTitle.vue'
+import { sanitizeHtml } from '@/utils/sanitizeHtml'
+// Illustrazioni originali, disegnate a mano in SVG: stessa palette del sito
+// e nessun testo, cosi' non c'e' nulla da tradurre al cambio di lingua.
+import businessIntelligence from '@/assets/interests/business-intelligence.svg'
+import dataEngineering from '@/assets/interests/data-engineering.svg'
+import teaching from '@/assets/interests/teaching.svg'
 
-// Illustrazioni originali, disegnate a mano in SVG: stessa palette del sito,
-// stessa griglia (contenuto dentro x 230-980 / y 140-460, che e' la zona che
-// sopravvive a entrambi i ritagli di v-img) e nessun testo, cosi' non c'e'
-// nulla da tradurre al cambio di lingua. Niente materiale di terzi, quindi
-// niente questioni di licenza.
-const IMAGES = {
-    businessIntelligence: require('@/assets/interests/business-intelligence.svg'),
-    dataEngineering: require('@/assets/interests/data-engineering.svg'),
-    teaching: require('@/assets/interests/teaching.svg'),
-}
+const { t } = useI18n()
 
-export default {
-    computed: {
-        // computed e non data: i titoli devono seguire il toggle di lingua
-        interests() {
-            return [
-                {
-                    icon: IMAGES.businessIntelligence,
-                    title: this.$t('interests.businessIntelligence'),
-                    alt: this.$t('interests.alt.businessIntelligence'),
-                },
-                {
-                    icon: IMAGES.dataEngineering,
-                    title: this.$t('interests.dataEngineering'),
-                    alt: this.$t('interests.alt.dataEngineering'),
-                },
-                {
-                    icon: IMAGES.teaching,
-                    title: this.$t('interests.teaching'),
-                    alt: this.$t('interests.alt.teaching'),
-                },
-            ]
-        }
-    },
-    methods: {
-        sanitizeHtml,
-    }
-}
+const interests = [
+  { key: 'businessIntelligence', image: businessIntelligence },
+  { key: 'dataEngineering', image: dataEngineering },
+  { key: 'teaching', image: teaching },
+]
 </script>
+
+<style scoped>
+/* il contenuto dei disegni sta nella fascia centrale (x 230-980, y 140-460):
+   object-fit: cover ritaglia i margini vuoti come faceva v-img */
+.interest-image {
+  display: block;
+  width: 100%;
+  height: 275px;
+  object-fit: cover;
+}
+</style>

@@ -6,6 +6,13 @@ export default {
     about: 'About me',
     projects: 'Projects',
     contacts: 'Contact',
+    label: 'Main navigation',
+    openMenu: 'Open the menu',
+    homeLogo: 'Simone Letizi, back to the home page',
+  },
+
+  a11y: {
+    skipToContent: 'Skip to content',
   },
 
   language: {
@@ -37,6 +44,11 @@ export default {
     data: 'Working with data is what I love: I believe in its power to tell us how things really are, to disprove opinions and to shed light on what is going on.',
     teaching: 'Teaching and training fascinate me. I find it exciting and rewarding to take care of the education of those who will be the next generation of innovators, as well as citizens of the world.',
     cta: 'Find out more',
+    photoAlt: 'Portrait of Simone Letizi',
+  },
+
+  personalInfo: {
+    photoAlt: 'Simone Letizi in black and white',
   },
 
   interests: {
@@ -65,6 +77,8 @@ export default {
 
   certifications: {
     title: 'Certifications',
+    issued: 'Earned on {date}',
+    verify: 'Verify on Credly',
   },
 
   experience: {
@@ -78,6 +92,7 @@ export default {
     today: 'today',
     empty: 'No path selected.',
     showAll: 'Show everything',
+    filterLabel: 'Filter the path',
     actionFigureAlt: 'Action figure of Simone Letizi',
     tracks: {
       data: 'Data Engineering',
@@ -144,6 +159,7 @@ export default {
   myLife: {
     title: 'My life',
     subtitle: 'Not just code',
+    alt: '{caption} — photo taken in {place}',
     pictures: {
       'monte-nerone': '⛰️ ⛺ 🔥',
       'molveno-bike': '🚴‍♂️',
@@ -167,13 +183,17 @@ export default {
     viewOnGitHub: 'View on GitHub',
     viewOnGitLab: 'View on GitLab',
     cta: 'See all the projects',
+    details: 'Details',
+    logoAlt: 'Logo of the {name} project',
   },
 
   projectsPage: {
     collaborators: 'Built together with: {names}',
     report: 'Report',
-    pageNumberLabel: 'Page number',
-    pageOf: '{page} of {total}',
+    tabsLabel: 'Projects',
+    techs: 'Technologies used',
+    screenshots: 'Screenshots of {name}',
+    screenshotAlt: 'Screenshot {n} of {total} of the {name} project',
     guideTitle: 'Power BI Guide',
     repository: 'Repository of the {name} project',
   },
@@ -211,8 +231,39 @@ export default {
     },
   },
 
+  pdf: {
+    toolbar: 'Tools for the document {title}',
+    document: 'Document {title}',
+    page: 'Page',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fitPage: 'Fit to page',
+    search: 'Search the document',
+    matches: '{current} of {total}',
+    noMatches: 'No results',
+    previousMatch: 'Previous result',
+    nextMatch: 'Next result',
+    openNewTab: 'Open the PDF in a new tab',
+    download: 'Download the PDF',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
+    loading: 'Loading the document',
+    error: 'The document could not be shown here.',
+  },
+
+  notFound: {
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has been moved.',
+    cta: 'Back to the home page',
+  },
+
   footer: {
     social: 'Get connected with me on social networks',
+    profileOn: 'My {name} profile',
     madeBy: 'Made by myself with Vue.js and Vuetify',
+    privacy: 'Hosted on GitHub Pages:',
+    privacyLink: 'GitHub Privacy Statement',
   },
 }

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- GitHub Pages non permette header custom: la CSP sta qui. 'unsafe-inline'
+         sugli stili serve a Vuetify, che inietta il tema e gli style inline.
+         La guida Power BI e' un iframe verso l'altro sito GitHub Pages.
+         'wasm-unsafe-eval' permette a pdf.js di usare i suoi decoder
+         WebAssembly: non abilita eval() sul JavaScript. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src https://sletizi.github.io; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <link rel="icon" href="/favicon.ico">
+    <!-- Il sito si raggiunge da LinkedIn e dal CV: non deve comparire sui motori
+         di ricerca. robots.txt resta aperto, altrimenti il noindex non viene
+         letto e LinkedIn non mostra l'anteprima del link. -->
+    <meta name="robots" content="noindex">
+    <title>Simone Letizi</title>
+
+    <!-- Meta comuni a tutte le pagine. Titolo, description e og:url li
+         scrive ogni pagina con useHead (src/composables/usePageHead.js) e
+         vite-ssg li mette nell'HTML statico, che e' quello che leggono i
+         crawler social. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Simone Letizi">
+    <meta property="og:image" content="https://sletizi.github.io/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://sletizi.github.io/og-image.jpg">
+  </head>
+  <body>
+    <noscript>
+      <strong>Il sito funziona al meglio con JavaScript attivo. / This site works best with JavaScript enabled.</strong>
+    </noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

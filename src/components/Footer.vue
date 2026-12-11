@@ -1,65 +1,60 @@
 <template>
-   <section id="contact_me"> 
-  <v-footer
-    dark
-    padless
-  >
-    <v-card
-      class="flex"
-      flat
-      tile
-    >
-      <v-card-title class="" color="black">
-        <strong class="subheading">{{ $t('footer.social') }}</strong>
+  <v-footer id="contact_me" theme="dark" class="pa-0 d-block" tag="footer">
+    <div class="footer-top d-flex flex-wrap align-center px-4 py-3">
+      <strong class="text-subtitle-1">{{ t('footer.social') }}</strong>
 
-        <v-spacer></v-spacer>
+      <v-spacer />
 
-        <v-btn
-          v-for="socialAcc in mySocialAccount"
-          :key="socialAcc.icon"
-          @click="openInNewTab(socialAcc.profileLink)"
-          class="mx-4"
-          dark
-          icon
-        >
-          <v-icon size="24px">{{ socialAcc.icon }}</v-icon>
-        </v-btn>
-      </v-card-title>
+      <v-btn
+        v-for="account in socialAccounts"
+        :key="account.name"
+        :href="account.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        :icon="account.icon"
+        :aria-label="t('footer.profileOn', { name: account.name })"
+        variant="text"
+        class="mx-2"
+      />
+    </div>
 
-      <v-card-text class="py-2 white--text text-center">
-        {{ new Date().getFullYear() }} — <strong>{{ $t('footer.madeBy') }}</strong>
-      </v-card-text>
-    </v-card>
+    <div class="py-2 text-center text-body-2">
+      {{ year }} — <strong>{{ t('footer.madeBy') }}</strong>
+    </div>
+
+    <div class="px-4 pb-3 text-center text-caption text-medium-emphasis">
+      {{ t('footer.privacy') }}
+      <a
+        class="privacy-link"
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >{{ t('footer.privacyLink') }}</a>
+    </div>
   </v-footer>
-  </section>
 </template>
 
-<script>
-export default {
-    data: () => ({
-      mySocialAccount: [
-        {
-            profileLink:'https://www.linkedin.com/in/simone-letizi-056293168/',
-            icon:'fab fa-linkedin'
-        },
-        {
-            profileLink:'https://www.instagram.com/moneletizi/',
-            icon:'fab fa-instagram'
-        },
-        {
-            profileLink:'https://github.com/sletizi',
-            icon:'fab fa-github'
-        },
-      
-      ]
-    }),
-    methods:{
-         openInNewTab:function(url) {
-          const win = window.open(url, '_blank', 'noopener,noreferrer');
-          if (win) {
-            win.opener = null;
-          }
-        }
-    }
-  }
+<script setup>
+import { useI18n } from 'vue-i18n'
+import { mdiGithub, mdiInstagram, mdiLinkedin } from '@mdi/js'
+
+const { t } = useI18n()
+
+const year = new Date().getFullYear()
+
+const socialAccounts = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/simone-letizi-056293168/', icon: mdiLinkedin },
+  { name: 'Instagram', url: 'https://www.instagram.com/moneletizi/', icon: mdiInstagram },
+  { name: 'GitHub', url: 'https://github.com/sletizi', icon: mdiGithub },
+]
 </script>
+
+<style scoped>
+.footer-top {
+  background-color: #212121;
+}
+
+.privacy-link {
+  color: inherit;
+}
+</style>

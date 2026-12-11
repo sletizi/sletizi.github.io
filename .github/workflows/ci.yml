@@ -8,6 +8,14 @@ on:
     branches:
       - master
 
+# Di default il token del workflow puo' solo leggere: il permesso di
+# scrittura serve solo al job di deploy, che lo dichiara da se'.
+permissions:
+  contents: read
+
+# Le action sono fissate allo SHA del commit (il tag e' nel commento):
+# un tag si puo' spostare, uno SHA no. Vanno aggiornate a mano.
+
 jobs:
   quality:
     name: Quality
@@ -15,12 +23,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -41,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -93,8 +101,8 @@ jobs:
             echo "Scanning $file"
             docker run --rm \
               -v "$PWD:/path" \
-              zricethezav/gitleaks:latest \
-              detect --no-git --source "/path/$file" --verbose --redact
+              ghcr.io/gitleaks/gitleaks:v8.30.1 \
+              dir "/path/$file" --verbose --redact
           done < changed-files.txt
 
       - name: Skip gitleaks when no files changed
@@ -113,28 +121,24 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: true
-          fetch-depth: 0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      # vite-ssg genera una pagina HTML statica per ogni route, piu' 404.html,
+      # i file di supporto di pdf.js: dist/ e' gia' pronto
       - name: Build application
         run: npm run build
 
-      - name: Create 404 fallback
-        run: cp dist/index.html dist/404.html
-
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.7.3
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: dist

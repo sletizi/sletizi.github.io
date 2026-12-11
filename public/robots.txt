@@ -1,0 +1,7 @@
+# Le pagine HTML hanno il noindex e devono restare leggibili. Qui si bloccano
+# solo i file che non possono averlo: PDF dei report, testi e dati della
+# guida Power BI (che sta sullo stesso dominio).
+User-agent: *
+Disallow: /projects_pdf/
+Disallow: /PowerBiGuide/*.md$
+Disallow: /PowerBiGuide/*.csv$

@@ -1,235 +1,198 @@
 <template>
-    <v-container fluid>
-        <h2 class="display-2 font-weight-bold mb-3 text-uppercase text-center">{{ $t('techSkills.title') }}</h2>
+  <v-container fluid class="py-8">
+    <section-title :title="t('techSkills.title')" />
 
-          <v-responsive
-            class="mx-auto mb-12"
-            width="56"
+    <v-row align="center" justify="center">
+      <!-- SINISTRA: loghi delle tecnologie, e sotto la sfera dei tag -->
+      <v-col cols="12" md="6">
+        <v-row justify="center">
+          <v-col
+            v-for="skill in TECH_SKILLS"
+            :key="skill.name"
+            cols="4"
+            class="d-flex justify-center"
           >
-            <v-divider class="mb-1"></v-divider>
-
-            <v-divider></v-divider>
-          </v-responsive>
-
-        <v-row
-            align="center"
-            justify="center">
-
-            <!-- SINISTRA: loghi delle tecnologie, e sotto la sfera dei tag -->
-            <v-col
-                cols="12"
-                md="6"
-                xs="12">
-                <v-container>
-                    <v-row justify="center">
-                        <v-col
-                            align="center"
-                            cols="4"
-                            v-for="skill in tech_skills"
-                            :key="skill.name">
-                            <a
-                                :href="skill.site"
-                                :title="skill.name"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="tech-logo">
-                                <v-img contain :src="skill.logo_url" :alt="skill.name" width='100' height='50'/>
-                            </a>
-                        </v-col>
-                    </v-row>
-
-                    <div class="tagcloud-wrapper">
-                        <span ref="cloud" class="tagcloud"></span>
-                    </div>
-                </v-container>
-            </v-col>
-
-            <!-- DESTRA: immagine -->
-            <v-col
-                cols="12"
-                md="6"
-                xs="12">
-                <v-img
-                    src="@/assets/google_cite.webp"
-                    :alt="$t('techSkills.quoteAlt')"
-                    width="auto"
-                    height="auto"
-                    style="opacity: 0.8;"
-                ></v-img>
-            </v-col>
+            <a
+              :href="skill.site"
+              :title="skill.name"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tech-logo"
+            >
+              <img
+                :src="skill.logo"
+                :alt="skill.name"
+                width="100"
+                height="50"
+                loading="lazy"
+              >
+            </a>
+          </v-col>
         </v-row>
 
-    </v-container>
+        <div class="tagcloud-wrapper">
+          <span ref="cloudEl" class="tagcloud" />
+        </div>
+      </v-col>
+
+      <!-- DESTRA: la citazione -->
+      <v-col cols="12" md="6">
+        <img
+          src="@/assets/google_cite.webp"
+          :alt="t('techSkills.quoteAlt')"
+          class="quote-image"
+          loading="lazy"
+        >
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
-<script>
-// https://github.com/cong-min/TagCloud - sfera 3D in CSS transform, zero dipendenze
-import TagCloud from 'TagCloud'
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useDisplay } from 'vuetify'
+import SectionTitle from '@/components/SectionTitle.vue'
+import powerbi from '@/assets/techs/powerbi.png'
+import git from '@/assets/techs/git.png'
+import sql from '@/assets/techs/sql.png'
+import gcp from '@/assets/techs/GCP.png'
+import dbt from '@/assets/techs/dbt.png'
+import databricks from '@/assets/techs/databricks.svg'
+import aws from '@/assets/techs/AWS.png'
+import tableau from '@/assets/techs/tableau.svg'
+import python from '@/assets/techs/python.webp'
 
-export default {
-    data() {
-        return {
-            cloud: null,
-            tech_skills: [
-                {
-                    name:"PowerBI",
-                    site:"https://powerbi.microsoft.com/",
-                    logo_url:require('../assets/techs/powerbi.png'),
-                },
-                {
-                    name:"Git",
-                    site:"https://git-scm.com/",
-                    logo_url:require('../assets/techs/git.png'),
-                },
-                {
-                    name:"SQL",
-                    site:"https://it.wikipedia.org/wiki/SQL",
-                    logo_url:require('../assets/techs/sql.png'),
-                },
-                {
-                    name:"GCP",
-                    site:"https://cloud.google.com/",
-                    logo_url:require('../assets/techs/GCP.png'),
-                },
-                {
-                    name:"dbt",
-                    site:"https://www.getdbt.com/",
-                    logo_url:require('../assets/techs/dbt.png'),
-                },
-                {
-                    name:"Databricks",
-                    site:"https://www.databricks.com/",
-                    logo_url:require('../assets/techs/databricks.svg'),
-                },
-                {
-                    name:"AWS",
-                    site:"https://aws.amazon.com/",
-                    logo_url:require('../assets/techs/AWS.png'),
-                },
-                {
-                    name:"Tableau",
-                    site:"https://www.tableau.com/",
-                    logo_url:require('../assets/techs/tableau.svg'),
-                },
-                {
-                    name:"Python",
-                    site:"https://www.python.org/",
-                    logo_url:require('../assets/techs/python.png'),
-                }]
+const { t } = useI18n()
+const { smAndDown } = useDisplay()
 
+const TECH_SKILLS = [
+  { name: 'PowerBI', site: 'https://powerbi.microsoft.com/', logo: powerbi },
+  { name: 'Git', site: 'https://git-scm.com/', logo: git },
+  { name: 'SQL', site: 'https://it.wikipedia.org/wiki/SQL', logo: sql },
+  { name: 'GCP', site: 'https://cloud.google.com/', logo: gcp },
+  { name: 'dbt', site: 'https://www.getdbt.com/', logo: dbt },
+  { name: 'Databricks', site: 'https://www.databricks.com/', logo: databricks },
+  { name: 'AWS', site: 'https://aws.amazon.com/', logo: aws },
+  { name: 'Tableau', site: 'https://www.tableau.com/', logo: tableau },
+  { name: 'Python', site: 'https://www.python.org/', logo: python },
+]
 
-        }
-    },
-    computed:{
-        // i tag della sfera sono link veri: TagCloud li inserisce come HTML
-        // (useHTML), e le stringhe sono tutte definite qui sopra
-        cloudTags () {
-            return this.tech_skills.map(t =>
-                `<a href="${t.site}" target="_blank" rel="noopener noreferrer">${t.name}</a>`
-            )
-        }
-    },
-    mounted() {
-        this.cloud = TagCloud(this.$refs.cloud, this.cloudTags, {
-            radius: this.$vuetify.breakpoint.smAndDown ? 110 : 150,
-            maxSpeed: 'normal',
-            initSpeed: 'normal',
-            direction: 135,
-            keep: true,
-            useHTML: true
-        })
+const cloudEl = ref(null)
+let cloud = null
 
-        // maxSpeed accetta solo 'slow' | 'normal' | 'fast' (0.5 | 1 | 2):
-        // 'fast' era il doppio, qui la alzo solo del 40%
-        this.cloud.maxSpeed = 1.4
-    },
-    beforeDestroy() {
-        if (this.cloud) {
-            this.cloud.destroy()
-        }
-    },
-}
+onMounted(async () => {
+  // https://github.com/cong-min/TagCloud - sfera 3D in CSS transform.
+  // Caricata qui e non in cima al file: usa window, che durante la
+  // generazione delle pagine statiche non esiste.
+  const { default: TagCloud } = await import('TagCloud')
+  if (!cloudEl.value) {
+    return
+  }
+
+  // i tag della sfera sono link veri: TagCloud li inserisce come HTML
+  // (useHTML), e le stringhe sono tutte definite qui sopra
+  const tags = TECH_SKILLS.map((skill) =>
+    `<a href="${skill.site}" target="_blank" rel="noopener noreferrer">${skill.name}</a>`,
+  )
+
+  cloud = TagCloud(cloudEl.value, tags, {
+    radius: smAndDown.value ? 110 : 150,
+    maxSpeed: 'normal',
+    initSpeed: 'normal',
+    direction: 135,
+    // la sfera gira sempre; passandoci sopra con il mouse segue il
+    // puntatore, e quando il mouse esce continua a girare (keep)
+    keep: true,
+    useHTML: true,
+  })
+
+  // maxSpeed accetta solo 'slow' | 'normal' | 'fast' (0.5 | 1 | 2): 'fast'
+  // era il doppio, qui la alzo solo del 40%
+  cloud.maxSpeed = 1.4
+})
+
+onBeforeUnmount(() => {
+  cloud?.destroy()
+})
 </script>
+
 <style scoped>
 .tech-logo {
-    display: inline-block;
-    opacity: 0.85;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  display: inline-block;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tech-logo img {
+  display: block;
+  width: 100px;
+  height: 50px;
+  object-fit: contain;
 }
 
 .tech-logo:hover,
 .tech-logo:focus-visible {
-    opacity: 1;
-    transform: translateY(-3px);
+  opacity: 1;
+  transform: translateY(-3px);
 }
 
 .tech-logo:focus-visible {
-    outline: 2px solid #5B879B;
-    outline-offset: 6px;
-    border-radius: 4px;
+  outline: 2px solid #5b879b;
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
 .tagcloud-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 40px;
-    /* riservo lo spazio della sfera: senza, il contenuto sotto sobbalza
-       quando TagCloud finisce di montare */
-    min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  /* riservo lo spazio della sfera: senza, il contenuto sotto sobbalza
+     quando TagCloud finisce di montare */
+  min-height: 320px;
+}
+
+.quote-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.8;
 }
 
 @media (max-width: 960px) {
-    .tech-logo {
-    display: inline-block;
-    opacity: 0.85;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.tech-logo:hover,
-.tech-logo:focus-visible {
-    opacity: 1;
-    transform: translateY(-3px);
-}
-
-.tech-logo:focus-visible {
-    outline: 2px solid #5B879B;
-    outline-offset: 6px;
-    border-radius: 4px;
-}
-
-.tagcloud-wrapper {
-        min-height: 240px;
-        margin-top: 24px;
-    }
+  .tagcloud-wrapper {
+    min-height: 240px;
+    margin-top: 24px;
+  }
 }
 </style>
 
 <style>
 /* non scoped: gli span li crea TagCloud a runtime, fuori dallo scope del componente */
 .tagcloud {
-    font-family: 'Roboto', sans-serif;
-    font-size: 19px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    color: #4A4F4C;
+  font-family: 'Roboto', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #4a4f4c;
 }
 
 @media (max-width: 960px) {
-    .tagcloud {
-        font-size: 15px;
-    }
+  .tagcloud {
+    font-size: 15px;
+  }
 }
 
 .tagcloud--item a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s ease;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .tagcloud--item a:hover,
 .tagcloud--item a:focus-visible {
-    color: #5B879B;
-    text-decoration: underline;
+  color: #466a7a;
+  text-decoration: underline;
 }
 </style>

@@ -1,0 +1,49 @@
+/* Stili condivisi da tutto il sito. */
+
+/* Link "salta al contenuto": invisibile finche' non riceve il focus da
+   tastiera, poi compare in alto a sinistra sopra la barra. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 3000;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* Le animazioni del sito partono sempre, anche quando il sistema chiede
+   di ridurle (scelta voluta). Per la parte JavaScript vedi
+   src/utils/alwaysAnimate.js; qui si annullano le regole CSS di Vuetify
+   che con "riduci animazioni" spengono effetti visibili. */
+@media (prefers-reduced-motion: reduce) {
+  /* scorrimento delle slide nei caroselli */
+  .v-window-x-transition-enter-active,
+  .v-window-x-transition-leave-active,
+  .v-window-x-reverse-transition-enter-active,
+  .v-window-x-reverse-transition-leave-active,
+  .v-window-y-transition-enter-active,
+  .v-window-y-transition-leave-active,
+  .v-window-y-reverse-transition-enter-active,
+  .v-window-y-reverse-transition-leave-active {
+    transition-duration: 0.3s;
+  }
+
+  /* onda al clic sui pulsanti */
+  .v-ripple__animation--in {
+    transition-property: transform, opacity;
+    transition-duration: 0.25s, 0.1s;
+  }
+}

@@ -1,7 +1,14 @@
-const { readFileSync, existsSync, readdirSync, statSync } = require('fs');
-const path = require('path');
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 
-const repoRoot = process.cwd();
+// Cerca segreti nei file che finiscono nel repository: quelli tracciati da
+// git piu' quelli nuovi non ancora aggiunti, esclusi gli ignorati
+// (.gitignore). Cosi' node_modules, dist e la configurazione locale non
+// vengono letti.
+
+const repoRoot = process.cwd()
+
 const binaryExtensions = new Set([
   '.png',
   '.jpg',
@@ -16,7 +23,7 @@ const binaryExtensions = new Set([
   '.zip',
   '.woff',
   '.woff2',
-]);
+])
 
 const detectors = [
   {
@@ -39,75 +46,52 @@ const detectors = [
     name: 'Generic secret assignment',
     regex: /\b(?:api[_-]?key|secret|token|password|client[_-]?secret)\b\s*[:=]\s*['"][^'"\r\n]{8,}['"]/i,
   },
-];
+]
 
-const ignoredDirectories = new Set([
-  '.git',
-  'dist',
-  'node_modules',
-  'public/cv',
-]);
+function repositoryFiles() {
+  const output = execFileSync(
+    'git',
+    ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    { cwd: repoRoot, encoding: 'utf8' },
+  )
 
-function walkDirectory(relativeDirectory = '') {
-  const absoluteDirectory = path.join(repoRoot, relativeDirectory);
-  const entries = readdirSync(absoluteDirectory, { withFileTypes: true });
-  const files = [];
-
-  entries.forEach((entry) => {
-    const relativePath = path.join(relativeDirectory, entry.name);
-    const normalizedPath = relativePath.replace(/\\/g, '/');
-
-    if (ignoredDirectories.has(normalizedPath)) {
-      return;
-    }
-
-    if (entry.isDirectory()) {
-      files.push(...walkDirectory(relativePath));
-      return;
-    }
-
-    const extension = path.extname(entry.name).toLowerCase();
-    if (!binaryExtensions.has(extension) && statSync(path.join(repoRoot, relativePath)).isFile()) {
-      files.push(relativePath);
-    }
-  });
-
-  return files;
+  return output
+    .split('\0')
+    .filter(Boolean)
+    .filter((file) => !binaryExtensions.has(path.extname(file).toLowerCase()))
 }
 
 function scanFile(filePath) {
-  const absolutePath = path.join(repoRoot, filePath);
+  const absolutePath = path.join(repoRoot, filePath)
 
+  // un file cancellato ma non ancora committato resta nell'indice di git
   if (!existsSync(absolutePath)) {
-    return [];
+    return []
   }
 
-  const content = readFileSync(absolutePath, 'utf8');
-  const matches = [];
+  const content = readFileSync(absolutePath, 'utf8')
+  const matches = []
 
   content.split(/\r?\n/).forEach((line, index) => {
     detectors.forEach(({ name, regex }) => {
       if (regex.test(line)) {
-        matches.push({
-          detector: name,
-          filePath,
-          line: index + 1,
-        });
+        matches.push({ detector: name, filePath, line: index + 1 })
       }
-    });
-  });
+    })
+  })
 
-  return matches;
+  return matches
 }
 
-const findings = walkDirectory().flatMap(scanFile);
+const files = repositoryFiles()
+const findings = files.flatMap(scanFile)
 
 if (findings.length > 0) {
-  console.error('Potential secrets detected:');
+  console.error('Potential secrets detected:')
   findings.forEach(({ detector, filePath, line }) => {
-    console.error(`- ${filePath}:${line} (${detector})`);
-  });
-  process.exit(1);
+    console.error(`- ${filePath}:${line} (${detector})`)
+  })
+  process.exit(1)
 }
 
-console.log('No secrets detected in tracked text files.');
+console.log(`No secrets detected in ${files.length} repository text files.`)

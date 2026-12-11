@@ -1,14 +1,14 @@
 <template>
-  <div class="lang-switcher" role="group" :aria-label="$t('language.switch')">
+  <div class="lang-switcher" role="group" :aria-label="t('language.switch')">
     <button
       v-for="locale in locales"
       :key="locale"
       type="button"
       class="lang-flag"
-      :class="{ 'lang-flag--active': locale === $i18n.locale }"
-      :title="$t('language.' + locale)"
-      :aria-label="$t('language.' + locale)"
-      :aria-pressed="locale === $i18n.locale ? 'true' : 'false'"
+      :class="{ 'lang-flag--active': locale === currentLocale }"
+      :title="t('language.' + locale)"
+      :aria-label="t('language.' + locale)"
+      :aria-pressed="locale === currentLocale ? 'true' : 'false'"
       @click="change(locale)"
     >
       <!-- bandiere disegnate a mano: niente immagini da scaricare e
@@ -38,23 +38,20 @@
   </div>
 </template>
 
-<script>
-import { SUPPORTED_LOCALES, setLocale } from '@/i18n'
+<script setup>
+import { useI18n } from 'vue-i18n'
+import { SUPPORTED_LOCALES, saveLocale } from '@/i18n'
 
-export default {
-  name: 'LanguageSwitcher',
-  data() {
-    return {
-      locales: SUPPORTED_LOCALES,
-    }
-  },
-  methods: {
-    change(locale) {
-      if (locale !== this.$i18n.locale) {
-        setLocale(locale, this.$vuetify)
-      }
-    },
-  },
+const { t, locale: currentLocale } = useI18n()
+const locales = SUPPORTED_LOCALES
+
+// Anche le stringhe interne di Vuetify seguono: l'adapter in
+// plugins/vuetify.js legge la lingua direttamente da vue-i18n.
+function change(locale) {
+  if (locale !== currentLocale.value) {
+    currentLocale.value = locale
+    saveLocale(locale)
+  }
 }
 </script>
 
@@ -111,16 +108,5 @@ export default {
   display: block;
   height: 16px;
   width: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lang-flag {
-    transition: none;
-  }
-
-  .lang-flag:hover,
-  .lang-flag:focus-visible {
-    transform: none;
-  }
 }
 </style>

@@ -1,42 +1,43 @@
 <template>
-  <v-app light>
-    <custom_app_bar/>
-    <router-view/>
-    <customFooter/>
+  <v-app>
+    <a class="skip-link" href="#main-content">{{ t('a11y.skipToContent') }}</a>
+    <app-bar />
+    <v-main id="main-content" tabindex="-1">
+      <router-view />
+    </v-main>
+    <app-footer />
   </v-app>
 </template>
 
-<script>
-import AppBar from '@/components/AppBar'
-import Footer from '@/components/Footer'
-import { bcp47 } from '@/i18n'
+<script setup>
+import { computed, onMounted } from 'vue'
+import { useHead } from '@unhead/vue'
+import { useI18n } from 'vue-i18n'
+import AppBar from '@/components/AppBar.vue'
+import AppFooter from '@/components/Footer.vue'
+import { bcp47, storedLocale } from '@/i18n'
+import { fullTitle } from '@/composables/usePageHead'
 
-export default {
-  name: 'App',
-  // og:image, description & co. stanno in public/index.html: devono essere
-  // statici per i crawler social. Qui restano il titolo del tab, la lingua
-  // del documento e la description, che seguono il toggle IT/EN.
-  metaInfo() {
-      return {
-          // Ogni view dichiara il proprio titolo; la home non ne dichiara nessuno
-          // e ricade sul solo nome.
-          titleTemplate: (chunk) => (chunk ? chunk + ' · Simone Letizi' : 'Simone Letizi'),
-          htmlAttrs: {
-              lang: bcp47(this.$i18n.locale)
-          },
-          meta: [{
-              vmid: 'description',
-              name: 'description',
-              content: this.$t('meta.siteDescription')
-          }]
-      }
+const { t, locale } = useI18n()
+
+// Ogni view dichiara il proprio titolo (usePageHead); la home non ne
+// dichiara nessuno e ricade sul solo nome.
+useHead(computed(() => ({
+  titleTemplate: (chunk) => fullTitle(chunk),
+  htmlAttrs: {
+    lang: bcp47(locale.value),
   },
-  components: {
-    'custom_app_bar' : AppBar,
-    'customFooter' : Footer
-  },
-  data: () => ({
-    showNav: false,
-  }),
-};
+  meta: [
+    { property: 'og:locale', content: bcp47(locale.value).replace('-', '_') },
+  ],
+})))
+
+// Le pagine statiche escono sempre in italiano: la lingua scelta in una
+// visita precedente si applica qui, appena l'app parte nel browser.
+onMounted(() => {
+  const saved = storedLocale()
+  if (saved && saved !== locale.value) {
+    locale.value = saved
+  }
+})
 </script>
