@@ -1,1 +1,414 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="shortcut icon" href="favicon.ico"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Indie+Flower"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway|Reenie+Beanie"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css"><title>Simone Letizi</title><meta data-vmid="description" name="description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."><meta property="og:type" content="website"><meta property="og:url" content="https://sletizi.github.io/"><meta property="og:title" content="Simone Letizi"><meta property="og:description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."><meta property="og:image" content="https://sletizi.github.io/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Simone Letizi"><meta name="twitter:description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."><meta name="twitter:image" content="https://sletizi.github.io/og-image.jpg"><script defer="defer" src="/js/chunk-vendors.10b915a7.js" type="module"></script><script defer="defer" src="/js/app.d24c3e8c.js" type="module"></script><link href="/css/chunk-vendors.fe5801f6.css" rel="stylesheet"><link href="/css/app.d1bcda6a.css" rel="stylesheet"><script defer="defer" src="/js/chunk-vendors-legacy.9912323e.js" nomodule></script><script defer="defer" src="/js/app-legacy.f5c90370.js" nomodule></script></head><body><noscript><strong>We're sorry but portfolio doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div></body></html>
+<!DOCTYPE html><html lang="it-IT"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- GitHub Pages non permette header custom: la CSP sta qui. 'unsafe-inline'
+         sugli stili serve a Vuetify, che inietta il tema e gli style inline.
+         La guida Power BI e' un iframe verso l'altro sito GitHub Pages.
+         'wasm-unsafe-eval' permette a pdf.js di usare i suoi decoder
+         WebAssembly: non abilita eval() sul JavaScript. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src https://sletizi.github.io; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <link rel="icon" href="/favicon.ico">
+    <!-- Il sito si raggiunge da LinkedIn e dal CV: non deve comparire sui motori
+         di ricerca. robots.txt resta aperto, altrimenti il noindex non viene
+         letto e LinkedIn non mostra l'anteprima del link. -->
+    <meta name="robots" content="noindex">
+    <title>Simone Letizi</title>
+
+    <!-- Meta comuni a tutte le pagine. Titolo, description e og:url li
+         scrive ogni pagina con useHead (src/composables/usePageHead.js) e
+         vite-ssg li mette nell'HTML statico, che e' quello che leggono i
+         crawler social. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Simone Letizi">
+    <meta property="og:image" content="https://sletizi.github.io/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://sletizi.github.io/og-image.jpg">
+    <script type="module" crossorigin="" src="/assets/app-C6RpA9Lw.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/app-BOyQMMj2.css">
+  <style id="vuetify-theme-stylesheet">:root {
+      --v-theme-background: 255,255,255;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 107,110,99;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 95,92,82;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 183,28,28;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-accent: 70,106,122;
+      --v-theme-accent-overlay-multiplier: 2;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-theme-on-accent: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 238, 238, 238;
+      --v-theme-on-kbd: 0, 0, 0;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--light {
+      color-scheme: normal;
+      --v-theme-background: 255,255,255;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 107,110,99;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 95,92,82;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 183,28,28;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-accent: 70,106,122;
+      --v-theme-accent-overlay-multiplier: 2;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-theme-on-accent: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 238, 238, 238;
+      --v-theme-on-kbd: 0, 0, 0;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--dark {
+      color-scheme: dark;
+      --v-theme-background: 18,18,18;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 33,33,33;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 204,191,214;
+      --v-theme-surface-bright-overlay-multiplier: 2;
+      --v-theme-surface-light: 66,66,66;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 200,200,200;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 0,0,0;
+      --v-theme-primary: 33,150,243;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 39,124,193;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 84,182,178;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 72,169,166;
+      --v-theme-secondary-darken-1-overlay-multiplier: 2;
+      --v-theme-error: 207,102,121;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 2;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 2;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 2;
+      --v-theme-on-background: 255,255,255;
+      --v-theme-on-surface: 255,255,255;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 255,255,255;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 255, 255, 255;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 1;
+      --v-medium-emphasis-opacity: 0.7;
+      --v-disabled-opacity: 0.5;
+      --v-idle-opacity: 0.1;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.16;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 66, 66, 66;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 52, 52, 52;
+      --v-theme-on-code: 204, 204, 204;
+    }
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background)) !important;
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface)) !important;
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright)) !important;
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light)) !important;
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant)) !important;
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary)) !important;
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary)) !important;
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error)) !important;
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info)) !important;
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success)) !important;
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning)) !important;
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+    .bg-accent {
+      --v-theme-overlay-multiplier: var(--v-theme-accent-overlay-multiplier);
+      background-color: rgb(var(--v-theme-accent)) !important;
+      color: rgb(var(--v-theme-on-accent)) !important;
+    }
+    .text-background {
+      color: rgb(var(--v-theme-background)) !important;
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface)) !important;
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright)) !important;
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light)) !important;
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant)) !important;
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary)) !important;
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1)) !important;
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary)) !important;
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1)) !important;
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error)) !important;
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info)) !important;
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success)) !important;
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning)) !important;
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .text-accent {
+      color: rgb(var(--v-theme-accent)) !important;
+    }
+    .border-accent {
+      --v-border-color: var(--v-theme-accent);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+    .on-accent {
+      color: rgb(var(--v-theme-on-accent)) !important;
+    }
+</style><meta property="og:locale" content="it_IT"><meta name="description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."><meta property="og:title" content="Simone Letizi"><meta property="og:description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."><meta property="og:url" content="https://sletizi.github.io/"><meta name="twitter:title" content="Simone Letizi"><meta name="twitter:description" content="Il sito personale di Simone Letizi: i progetti su cui lavoro, il percorso fra dati e insegnamento, e un po' di vita fuori dallo schermo."></head>
+  <body>
+    <noscript>
+      <strong>Il sito funziona al meglio con JavaScript attivo. / This site works best with JavaScript enabled.</strong>
+    </noscript>
+    <div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style=""><div class="v-application__wrap"><!--[--><a class="skip-link" href="#main-content">Vai al contenuto</a><header class="v-toolbar v-toolbar--collapse-start v-toolbar--flat v-toolbar--density-default border-b v-theme--light v-locale--is-ltr v-app-bar" style="top:0;z-index:1004;transform:translateY(0%);position:fixed;transition:none !important;" data-v-c6d4d59e=""><!----><!--[--><div class="v-toolbar__content" style="height:64px;"><!----><!----><!--[--><a aria-current="page" href="/" class="router-link-active router-link-exact-active logo-link ml-3" aria-label="Simone Letizi, torna alla home" data-v-c6d4d59e=""><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="background-color:#2C3335;color:#fff;caret-color:#fff;width:60px;height:60px;" data-v-c6d4d59e=""><!--[--><!--[--><img src="data:image/webp;base64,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" alt="" width="50" height="50" class="logo-img" data-v-c6d4d59e=""><!--]--><!--]--><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div></a><div class="v-spacer" style="" data-v-c6d4d59e=""></div><nav class="d-none d-md-flex" aria-label="Navigazione principale" data-v-c6d4d59e=""><!--[--><a href="/" aria-current="page" class="v-btn v-btn--active v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="height:64px;" data-v-c6d4d59e=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Home<!--]--><!--]--></span><!----><!----></a><a href="/about/" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="height:64px;" data-v-c6d4d59e=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Su di me<!--]--><!--]--></span><!----><!----></a><a href="/projects/" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="height:64px;" data-v-c6d4d59e=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.71,4.63L19.37,3.29C19,2.9 18.35,2.9 17.96,3.29L9,12.25L11.75,15L20.71,6.04C21.1,5.65 21.1,5 20.71,4.63M7,14A3,3 0 0,0 4,17C4,18.31 2.84,19 2,19C2.92,20.22 4.5,21 6,21A4,4 0 0,0 10,17A3,3 0 0,0 7,14Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Progetti<!--]--><!--]--></span><!----><!----></a><a href="#contact_me" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="height:64px;" data-v-c6d4d59e=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Contatti<!--]--><!--]--></span><!----><!----></a><!--]--></nav><div class="lang-switcher ml-4 mr-2" role="group" aria-label="Cambia lingua" data-v-c6d4d59e="" data-v-69a503c7=""><!--[--><button type="button" class="lang-flag--active lang-flag" title="Italiano" aria-label="Italiano" aria-pressed="true" data-v-69a503c7=""><svg viewBox="0 0 60 40" aria-hidden="true" focusable="false" data-v-69a503c7=""><rect width="20" height="40" fill="#008C45" data-v-69a503c7=""></rect><rect x="20" width="20" height="40" fill="#F4F5F0" data-v-69a503c7=""></rect><rect x="40" width="20" height="40" fill="#CD212A" data-v-69a503c7=""></rect></svg></button><button type="button" class="lang-flag" title="Inglese" aria-label="Inglese" aria-pressed="false" data-v-69a503c7=""><svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" data-v-69a503c7=""><clipPath id="lang-flag-uk-diagonals" data-v-69a503c7=""><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" data-v-69a503c7=""></path></clipPath><rect width="60" height="30" fill="#012169" data-v-69a503c7=""></rect><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6" data-v-69a503c7=""></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#lang-flag-uk-diagonals)" stroke="#C8102E" stroke-width="4" data-v-69a503c7=""></path><path d="M30,0 v30 M0,15 h60" stroke="#FFF" stroke-width="10" data-v-69a503c7=""></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" data-v-69a503c7=""></path></svg></button><!--]--></div><!--[--><!--[--><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-md-none" style="" aria-label="Apri il menu" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-5" aria-owns="v-menu-v-5" data-v-c6d4d59e=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"></path></svg></i></span><!----><!----></button><!--]--><!----><!--]--><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:0px;--v-layout-bottom:0px;transition:none !important;" id="main-content" tabindex="-1"><!--[--><div><section id="hero"><div class="hero" data-v-f9e289a3=""><div class="v-responsive v-img v-img--booting hero__image" style="" aria-label="" data-v-f9e289a3=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><img class="v-img__img v-img__img--cover" style="display:none;" src="/assets/room-C9BnRq7M.webp" alt=""><!----><div class="v-img__gradient" style="background-image:linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,.38) 45%, rgba(0,0,0,.62));"></div><!----><!----><!--]--><!--]--><div class="v-responsive__content"><!--[--><div class="hero__content d-flex align-center justify-center text-white text-center" data-v-f9e289a3=""><h1 class="hero__name font-weight-bold" data-v-f9e289a3=""> Simone Letizi </h1><button type="button" class="v-btn v-btn--icon v-theme--light text-white v-btn--density-default v-btn--size-large v-btn--variant-outlined scroll-down" style="" aria-label="Vai al contenuto" data-v-f9e289a3=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg></i></span><!----><!----></button></div><!--]--></div></div></div></section><section id="about-me"><div class="about-background" data-v-fde400ff=""><div class="overlay" data-v-fde400ff=""><div class="v-container v-locale--is-ltr text-center" style="" data-v-fde400ff=""><div class="section-title text-center" data-v-fde400ff="" data-v-f7ec51c3=""><h2 class="section-title__text text-h3 font-weight-bold mb-3 text-uppercase" data-v-f7ec51c3=""><!--[-->Su di me<!--]--></h2><!----><div class="section-title__divider mx-auto" aria-hidden="true" data-v-f7ec51c3=""><hr class="v-divider v-theme--light mb-1" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""></div></div><!--[--><p class="about-line text-h6 font-weight-light mx-6 mb-8" data-v-fde400ff=""><i class="v-icon notranslate v-theme--light v-icon--size-default mr-2" style="" aria-hidden="true" data-v-fde400ff=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.47 8.67H19V23H17.47V12.6C16.67 12.44 15.92 12.14 15.21 11.71S13.9 10.78 13.39 10.2L12.77 13.27L15 15.47V23H13V17L10.76 14.8L8.89 23H6.73C6.73 23 9.86 7.22 9.89 7.09C10 6.61 10.22 6.24 10.59 6C10.96 5.73 11.33 5.6 11.71 5.6C12.1 5.6 12.46 5.69 12.79 5.87C13.13 6.04 13.39 6.29 13.58 6.61L14.64 8.24C14.93 8.78 15.32 9.25 15.81 9.63S16.86 10.3 17.47 10.5V8.67M8.55 5.89L7.4 5.65C6.83 5.5 6.31 5.62 5.84 5.94C5.38 6.26 5.1 6.7 5 7.28L4.19 11.26C4.16 11.55 4.22 11.81 4.38 12.05C4.54 12.29 4.75 12.42 5 12.46L7.21 12.89L8.55 5.89M13 1C11.9 1 11 1.9 11 3S11.9 5 13 5 15 4.11 15 3 14.11 1 13 1Z"></path></svg></i> Natura, libertà e avventura: è così che ricarico le energie.</p><p class="about-line text-h6 font-weight-light mx-6 mb-8" data-v-fde400ff=""><i class="v-icon notranslate v-theme--light v-icon--size-default mr-2" style="" aria-hidden="true" data-v-fde400ff=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11H23V13H20V11M1,11H4V13H1V11M13,1V4H11V1H13M4.92,3.5L7.05,5.64L5.63,7.05L3.5,4.93L4.92,3.5M16.95,5.63L19.07,3.5L20.5,4.93L18.37,7.05L16.95,5.63M12,6A6,6 0 0,1 18,12C18,14.22 16.79,16.16 15,17.2V19A1,1 0 0,1 14,20H10A1,1 0 0,1 9,19V17.2C7.21,16.16 6,14.22 6,12A6,6 0 0,1 12,6M14,21V22A1,1 0 0,1 13,23H11A1,1 0 0,1 10,22V21H14M11,18H13V15.87C14.73,15.43 16,13.86 16,12A4,4 0 0,0 12,8A4,4 0 0,0 8,12C8,13.86 9.27,15.43 11,15.87V18Z"></path></svg></i> Mi piace dare spazio alla creatività: progettare, costruire, scrivere codice… ogni occasione è buona per creare qualcosa di nuovo.</p><p class="about-line text-h6 font-weight-light mx-6 mb-8" data-v-fde400ff=""><i class="v-icon notranslate v-theme--light v-icon--size-default mr-2" style="" aria-hidden="true" data-v-fde400ff=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"></path></svg></i> Lavorare con i dati mi appassiona: credo nel loro potere di raccontare la realtà, di smentire le opinioni e fare luce sui fenomeni.</p><p class="about-line text-h6 font-weight-light mx-6 mb-8" data-v-fde400ff=""><i class="v-icon notranslate v-theme--light v-icon--size-default mr-2" style="" aria-hidden="true" data-v-fde400ff=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"></path></svg></i> Mi affascina il mondo dell’insegnamento e della formazione. Trovo stimolante e avvincente prendersi cura della formazione di coloro che saranno la nuova generazione di innovatori, oltre che cittadini del mondo.</p><!--]--><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat elevation-12 mb-12" style="width:150px;height:150px;" data-v-fde400ff=""><!--[--><!--[--><div class="v-responsive v-img v-img--booting" style="" aria-label="Ritratto di Simone Letizi" role="img" data-v-fde400ff=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--]--><!--]--><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><div data-v-fde400ff=""><a href="/about/" class="v-btn v-theme--light text-grey-darken-2 v-btn--density-default v-btn--size-large v-btn--variant-outlined pulse font-weight-bold" style="" data-v-fde400ff=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Scopri di più<!--]--><!--]--></span><!----><!----></a></div></div></div></div></section><section id="professional_interests" class="bg-grey-lighten-3"><div class="v-container v-locale--is-ltr py-12" style="" data-v-f95202df=""><div class="section-title text-center" data-v-f95202df="" data-v-f7ec51c3=""><h2 class="section-title__text text-h3 font-weight-bold mb-3 text-uppercase" data-v-f7ec51c3=""><!--[-->Interessi professionali<!--]--></h2><!----><div class="section-title__divider mx-auto" aria-hidden="true" data-v-f7ec51c3=""><hr class="v-divider v-theme--light mb-1" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""></div></div><div class="v-row" style="" data-v-f95202df=""><!--[--><div class="v-col-md-4 v-col-12" style="" data-v-f95202df=""><img src="/assets/business-intelligence-DgsOCUMs.svg" alt="Illustrazione di una dashboard con istogramma, linea di tendenza, grafico ad anello e indicatori" class="interest-image mb-4" width="400" height="275" loading="lazy" data-v-f95202df=""><h3 class="font-weight-black mb-4 text-uppercase text-center" data-v-f95202df="">Business <br> Intelligence</h3></div><div class="v-col-md-4 v-col-12" style="" data-v-f95202df=""><img src="/assets/data-engineering-BFEiWxFB.svg" alt="Illustrazione di tre database che confluiscono in una piattaforma dati e da li’ in un grafico e una tabella" class="interest-image mb-4" width="400" height="275" loading="lazy" data-v-f95202df=""><h3 class="font-weight-black mb-4 text-uppercase text-center" data-v-f95202df="">Data <br> Engineering</h3></div><div class="v-col-md-4 v-col-12" style="" data-v-f95202df=""><img src="/assets/teaching-BIMt1wKN.svg" alt="Illustrazione di un docente che indica una lavagna davanti a una classe di studenti" class="interest-image mb-4" width="400" height="275" loading="lazy" data-v-f95202df=""><h3 class="font-weight-black mb-4 text-uppercase text-center" data-v-f95202df="">Insegnamento<br> &amp; <br> didattica</h3></div><!--]--></div></div></section><section aria-hidden="true"><div class="v-responsive v-img v-img--booting v-parallax parallax" style="" aria-label="" data-v-78b6583f=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div></section><section><div class="v-container v-locale--is-ltr text-center py-12" style="" data-v-13b668cd=""><div class="section-title text-center" data-v-13b668cd="" data-v-f7ec51c3=""><h2 class="section-title__text text-h3 font-weight-bold mb-3 text-uppercase" data-v-f7ec51c3=""><!--[-->Progetti recenti<!--]--></h2><!----><div class="section-title__divider mx-auto" aria-hidden="true" data-v-f7ec51c3=""><hr class="v-divider v-theme--light mb-1" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" role="separator" data-v-f7ec51c3=""></div></div><div class="v-row justify-center" style="" data-v-13b668cd=""><!--[--><div class="v-col-md-6 v-col-12" style="" data-v-13b668cd=""><div class="v-card v-theme--light bg-grey-lighten-5 v-card--density-default elevation-12 v-card--variant-elevated d-flex flex-column mx-auto text-center project-card" style="height:100%;max-width:520px;--v-card-height:100%;" data-v-13b668cd=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!----></div></div><!----><!----><!--[--><div class="pt-10 pb-4" data-v-13b668cd=""><div class="v-avatar v-theme--light bg-white v-avatar--density-default v-avatar--variant-flat elevation-12" style="width:160px;height:160px;" data-v-13b668cd=""><!--[--><!--[--><div class="v-responsive v-img v-img--booting" style="" aria-label="Logo del progetto SpotiStats" role="img" data-v-13b668cd=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--]--><!--]--><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div></div><div class="v-card-title font-weight-black text-uppercase" style="" data-v-13b668cd=""><h3 class="text-h6 font-weight-black" data-v-13b668cd="">SpotiStats</h3></div><div class="v-card-subtitle card-subtitle" style="" data-v-13b668cd="">Tecnologie e ambito principale: Data Analytics</div><div class="v-card-text text-subtitle-1 flex-grow-1 text-left" style="" data-v-13b668cd=""><div data-v-13b668cd="">Un progetto di data analytics sulla mia cronologia di ascolto Spotify: una Spotify Wrapped disponibile tutto l’anno, dettagliata e personalizzabile.</div></div><!----><div class="v-card-actions justify-center flex-wrap pb-8" style="" data-v-13b668cd=""><a href="/projects/spotistats/" class="v-btn v-btn--slim v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-flat" style="" data-v-13b668cd=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Dettagli<!--]--><!--]--></span><span class="v-btn__append"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path></svg></i></span><!----></a><a href="https://github.com/sletizi/spotidata" class="v-btn v-btn--slim v-theme--light text-grey-darken-2 v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" rel="noopener noreferrer" data-v-13b668cd=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Vedi su GitHub<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col-md-6 v-col-12" style="" data-v-13b668cd=""><div class="v-card v-theme--light bg-grey-lighten-5 v-card--density-default elevation-12 v-card--variant-elevated d-flex flex-column mx-auto text-center project-card" style="height:100%;max-width:520px;--v-card-height:100%;" data-v-13b668cd=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!----></div></div><!----><!----><!--[--><div class="pt-10 pb-4" data-v-13b668cd=""><div class="v-avatar v-theme--light bg-white v-avatar--density-default v-avatar--variant-flat elevation-12" style="width:160px;height:160px;" data-v-13b668cd=""><!--[--><!--[--><div class="v-responsive v-img v-img--booting" style="" aria-label="Logo del progetto Scanbage" role="img" data-v-13b668cd=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--]--><!--]--><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div></div><div class="v-card-title font-weight-black text-uppercase" style="" data-v-13b668cd=""><h3 class="text-h6 font-weight-black" data-v-13b668cd="">Scanbage</h3></div><div class="v-card-subtitle card-subtitle" style="" data-v-13b668cd="">Tecnologie e ambito principale: Progressive Web App</div><div class="v-card-text text-subtitle-1 flex-grow-1 text-left" style="" data-v-13b668cd=""><div data-v-13b668cd="">Un’app che aiuta il cittadino nella raccolta differenziata: riconosce il rifiuto da una foto, tiene lo storico della casa e premia chi ricicla di più.</div></div><div class="text-caption text-grey-darken-2 px-4 pb-3" data-v-13b668cd=""><i class="v-icon notranslate v-theme--light v-icon--size-x-small mr-1" style="" aria-hidden="true" data-v-13b668cd=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z"></path></svg></i> Con Andrea Petreti, Gianluca Aguzzi, Marta Luffarelli</div><div class="v-card-actions justify-center flex-wrap pb-8" style="" data-v-13b668cd=""><a href="/projects/scanbage/" class="v-btn v-btn--slim v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-flat" style="" data-v-13b668cd=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Dettagli<!--]--><!--]--></span><span class="v-btn__append"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path></svg></i></span><!----></a><a href="https://gitlab.com/gianluca.aguzzi/asw-19-project" class="v-btn v-btn--slim v-theme--light text-grey-darken-2 v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" rel="noopener noreferrer" data-v-13b668cd=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M21.94 13.11L20.89 9.89C20.89 9.86 20.88 9.83 20.87 9.8L18.76 3.32C18.65 3 18.33 2.75 17.96 2.75C17.6 2.75 17.28 3 17.17 3.33L15.17 9.5H8.84L6.83 3.33C6.72 3 6.4 2.75 6.04 2.75H6.04C5.67 2.75 5.35 3 5.24 3.33L3.13 9.82C3.13 9.82 3.13 9.83 3.13 9.83L2.06 13.11C1.9 13.61 2.07 14.15 2.5 14.45L11.72 21.16C11.89 21.28 12.11 21.28 12.28 21.15L21.5 14.45C21.93 14.15 22.1 13.61 21.94 13.11M8.15 10.45L10.72 18.36L4.55 10.45M13.28 18.37L15.75 10.78L15.85 10.45H19.46L13.87 17.61M17.97 3.94L19.78 9.5H16.16M14.86 10.45L13.07 15.96L12 19.24L9.14 10.45M6.03 3.94L7.84 9.5H4.23M3.05 13.69C2.96 13.62 2.92 13.5 2.96 13.4L3.75 10.97L9.57 18.42M20.95 13.69L14.44 18.42L14.46 18.39L20.25 10.97L21.04 13.4C21.08 13.5 21.04 13.62 20.95 13.69"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Vedi su GitLab<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><!--]--></div><a href="/projects/" class="v-btn v-theme--light text-grey-darken-2 v-btn--density-default v-btn--size-large v-btn--variant-outlined mt-8 font-weight-bold" style="" data-v-13b668cd=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Visualizza tutti i progetti<!--]--><!--]--></span><!----><!----></a></div></section></div><!--]--></main><footer class="v-footer v-theme--dark pa-0 d-block" style="height:auto;" id="contact_me" data-v-ffdf4e1b=""><div class="footer-top d-flex flex-wrap align-center px-4 py-3" data-v-ffdf4e1b=""><strong class="text-subtitle-1" data-v-ffdf4e1b="">Connettiti con me sui social network</strong><div class="v-spacer" style="" data-v-ffdf4e1b=""></div><!--[--><a href="https://www.linkedin.com/in/simone-letizi-056293168/" class="v-btn v-btn--icon v-theme--dark v-btn--density-default v-btn--size-default v-btn--variant-text mx-2" style="" target="_blank" rel="noopener noreferrer" aria-label="Il mio profilo LinkedIn" data-v-ffdf4e1b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--dark v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path></svg></i></span><!----><!----></a><a href="https://www.instagram.com/moneletizi/" class="v-btn v-btn--icon v-theme--dark v-btn--density-default v-btn--size-default v-btn--variant-text mx-2" style="" target="_blank" rel="noopener noreferrer" aria-label="Il mio profilo Instagram" data-v-ffdf4e1b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--dark v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/sletizi" class="v-btn v-btn--icon v-theme--dark v-btn--density-default v-btn--size-default v-btn--variant-text mx-2" style="" target="_blank" rel="noopener noreferrer" aria-label="Il mio profilo GitHub" data-v-ffdf4e1b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--dark v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--></div><div class="py-2 text-center text-body-2" data-v-ffdf4e1b="">2026 — <strong data-v-ffdf4e1b="">Made by myself with Vue.js and Vuetify</strong></div><div class="px-4 pb-3 text-center text-caption text-medium-emphasis" data-v-ffdf4e1b="">Sito ospitato su GitHub Pages: <a class="privacy-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" data-v-ffdf4e1b="">Informativa privacy di GitHub</a></div></footer><!--]--></div></div></div>
+  
+
+</body></html>
