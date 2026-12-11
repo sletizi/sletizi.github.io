@@ -85,12 +85,12 @@ function formatDate(date) {
 .badge-card {
   width: 100%;
   max-width: 280px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22) !important;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .badge-card:hover {
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
   transform: translateY(-3px);
 }
 </style>
