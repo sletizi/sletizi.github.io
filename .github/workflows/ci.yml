@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 # Le action sono fissate allo SHA del commit (il tag e' nel commento):
-# un tag si puo' spostare, uno SHA no. Dependabot le tiene aggiornate.
+# un tag si puo' spostare, uno SHA no. Vanno aggiornate a mano.
 
 jobs:
   quality:
