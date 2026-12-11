@@ -77,6 +77,8 @@ export default {
 
   certifications: {
     title: 'Certifications',
+    issued: 'Earned on {date}',
+    verify: 'Verify on Credly',
   },
 
   experience: {

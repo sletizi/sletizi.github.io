@@ -25,7 +25,6 @@ usePageHead(() => ({
   title: t('notFound.title'),
   description: t('notFound.text'),
   path: '/404',
-  noindex: true,
 }))
 </script>
 

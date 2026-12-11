@@ -6,16 +6,19 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <!-- GitHub Pages non permette header custom: la CSP sta qui. 'unsafe-inline'
          sugli stili serve a Vuetify, che inietta il tema e gli style inline.
-         Credly carica il suo script e mostra i badge in iframe; la guida
-         Power BI e' un iframe verso l'altro sito GitHub Pages.
+         La guida Power BI e' un iframe verso l'altro sito GitHub Pages.
          'wasm-unsafe-eval' permette a pdf.js di usare i suoi decoder
          WebAssembly: non abilita eval() sul JavaScript. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.credly.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src https://www.credly.com https://sletizi.github.io; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src https://sletizi.github.io; object-src 'none'; base-uri 'self'; form-action 'self'">
     <link rel="icon" href="/favicon.ico">
+    <!-- Il sito si raggiunge da LinkedIn e dal CV: non deve comparire sui motori
+         di ricerca. robots.txt resta aperto, altrimenti il noindex non viene
+         letto e LinkedIn non mostra l'anteprima del link. -->
+    <meta name="robots" content="noindex">
     <title>Simone Letizi</title>
 
-    <!-- Meta comuni a tutte le pagine. Titolo, description, og:url e canonical
-         li scrive ogni pagina con useHead (src/composables/usePageHead.js) e
+    <!-- Meta comuni a tutte le pagine. Titolo, description e og:url li
+         scrive ogni pagina con useHead (src/composables/usePageHead.js) e
          vite-ssg li mette nell'HTML statico, che e' quello che leggono i
          crawler social. -->
     <meta property="og:type" content="website">

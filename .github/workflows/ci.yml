@@ -133,7 +133,7 @@ jobs:
         run: npm ci
 
       # vite-ssg genera una pagina HTML statica per ogni route, piu' 404.html,
-      # sitemap.xml e i file di supporto di pdf.js: dist/ e' gia' pronto
+      # i file di supporto di pdf.js: dist/ e' gia' pronto
       - name: Build application
         run: npm run build
 

@@ -1,36 +1,21 @@
 import { fileURLToPath, URL } from 'node:url'
-import { copyFileSync, createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import projects from './src/data/projects.json' with { type: 'json' }
 
-const SITE_URL = 'https://sletizi.github.io'
 const OUT_DIR = 'dist'
 
 // Le pagine da generare in HTML statico. Ogni progetto ha la sua pagina,
-// cosi' si puo' linkare e i crawler la trovano.
+// cosi' si puo' linkare e ha la sua anteprima quando si condivide.
 const PAGES = [
   '/',
   '/about',
   '/projects',
   ...projects.map((project) => `/projects/${project.id}`),
 ]
-
-// La sitemap elenca solo le pagine canoniche: /projects mostra il primo
-// progetto e dichiara come canonical la sua pagina, quindi non ci va.
-function writeSitemap() {
-  const urls = PAGES
-    .filter((path) => path !== '/projects')
-    .map((path) => `  <url><loc>${SITE_URL}${path === '/' ? '/' : path + '/'}</loc></url>`)
-    .join('\n')
-
-  writeFileSync(
-    resolve(OUT_DIR, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-  )
-}
 
 // File di supporto di pdf.js, letti dal worker solo quando un PDF li chiede:
 // font standard non incorporati, CMaps, decoder in WebAssembly (immagini
@@ -126,7 +111,6 @@ export default defineConfig({
     onFinished() {
       // GitHub Pages usa /404.html per le pagine che non esistono
       copyFileSync(resolve(OUT_DIR, '404/index.html'), resolve(OUT_DIR, '404.html'))
-      writeSitemap()
     },
   },
 })
