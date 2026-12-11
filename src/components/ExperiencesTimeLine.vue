@@ -5,7 +5,7 @@
     <v-row align="center" justify="center" class="mb-2">
       <v-col cols="12" md="7">
         <p
-          class="text-body-1 text-grey-darken-3 text-center text-md-left mb-5"
+          class="text-body-1 text-grey-darken-2 text-center text-md-left mb-5"
           v-html="sanitizeHtml(t('experience.intro'))"
         />
 
@@ -16,7 +16,7 @@
         >
           <v-chip
             class="ma-1"
-            :color="allSelected ? 'grey-darken-3' : undefined"
+            :color="allSelected ? 'grey-darken-2' : undefined"
             :variant="allSelected ? 'flat' : 'tonal'"
             :prepend-icon="mdiInfinity"
             :aria-pressed="allSelected ? 'true' : 'false'"
@@ -28,7 +28,8 @@
             v-for="track in trackList"
             :key="track.key"
             class="ma-1"
-            :color="isActive(track.key) ? track.textColor : undefined"
+            :color="isActive(track.key) ? track.color : undefined"
+            :style="isActive(track.key) ? { color: '#fff' } : undefined"
             :variant="isActive(track.key) ? 'flat' : 'tonal'"
             :prepend-icon="isActive(track.key) ? mdiCheck : track.icon"
             :aria-pressed="isActive(track.key) ? 'true' : 'false'"
@@ -39,7 +40,7 @@
           </v-chip>
         </div>
 
-        <div class="text-caption text-grey-darken-2 mt-3 text-center text-md-left" aria-live="polite">
+        <div class="text-caption text-grey mt-3 text-center text-md-left" aria-live="polite">
           {{ t('experience.count', { shown: filteredItems.length, total: items.length }) }}
         </div>
       </v-col>
@@ -59,7 +60,7 @@
         <span class="text-overline lane-label" :style="{ color: leftLaneColor }">{{ leftLaneLabel }}</span>
       </v-col>
       <v-col cols="6" class="text-center">
-        <span class="text-overline lane-label" :style="{ color: tracks.teaching.textColor }">{{ tracks.teaching.label }}</span>
+        <span class="text-overline lane-label" :style="{ color: tracks.teaching.color }">{{ tracks.teaching.label }}</span>
       </v-col>
     </v-row>
 
@@ -70,6 +71,7 @@
       :side="isDense ? 'end' : undefined"
       tag="ol"
       class="experience-timeline"
+      :class="{ 'experience-timeline--lanes': !isDense }"
     >
       <v-timeline-item
         v-for="stage in timelineNodes"
@@ -85,7 +87,7 @@
         <template v-if="!isDense" #opposite>
           <span
             class="period font-weight-bold"
-            :style="{ color: tracks[stage.track].textColor }"
+            :style="{ color: tracks[stage.track].color }"
           >{{ periodOf(stage) }}</span>
         </template>
 
@@ -104,7 +106,7 @@
               <div
                 v-if="isDense"
                 class="text-caption font-weight-bold mb-3 period-inline"
-                :style="{ color: tracks[stage.track].textColor }"
+                :style="{ color: tracks[stage.track].color }"
               >
                 {{ periodOf(stage) }}
               </div>
@@ -119,7 +121,7 @@
                   <div class="text-body-2 font-weight-bold text-grey-darken-4">
                     {{ role.role }}
                   </div>
-                  <div class="text-caption font-weight-bold period-inline mt-1" :style="{ color: tracks[stage.track].textColor }">
+                  <div class="text-caption font-weight-bold period-inline mt-1" :style="{ color: tracks[stage.track].color }">
                     {{ periodOf(role) }}
                     <span v-if="role.promotion" class="promo-badge ml-1">
                       <v-icon :icon="mdiArrowUpBold" size="x-small" />{{ t('experience.promotion') }}
@@ -134,7 +136,7 @@
                   >
                     {{ t('experience.current') }}
                   </v-chip>
-                  <div v-if="role.description" class="text-body-2 text-grey-darken-3 mt-1">
+                  <div v-if="role.description" class="text-body-2 text-grey-darken-2 mt-1">
                     {{ role.description }}
                   </div>
                 </li>
@@ -155,7 +157,7 @@
               <div
                 v-if="isDense"
                 class="text-caption font-weight-bold mb-2 period-inline"
-                :style="{ color: tracks[stage.track].textColor }"
+                :style="{ color: tracks[stage.track].color }"
               >
                 {{ periodOf(stage) }}
               </div>
@@ -168,7 +170,7 @@
               >
                 {{ t('experience.current') }}
               </v-chip>
-              <div v-if="stage.roles[0].description" class="text-body-2 text-grey-darken-3">
+              <div v-if="stage.roles[0].description" class="text-body-2 text-grey-darken-2">
                 {{ stage.roles[0].description }}
               </div>
             </v-card-text>
@@ -310,9 +312,6 @@ const tracks = computed(() => ({
     label: t('experience.tracks.data'),
     icon: mdiDatabase,
     color: COLORS.data,
-    // per il testo serve una tonalita' piu' scura: #5B879B su bianco non
-    // arriva al contrasto minimo
-    textColor: '#3F6577',
     side: 'start',
     // ruoli continuativi: la fine di uno coincide con l'inizio del successivo
     chained: true,
@@ -322,7 +321,6 @@ const tracks = computed(() => ({
     label: t('experience.tracks.education'),
     icon: mdiSchool,
     color: COLORS.education,
-    textColor: COLORS.education,
     side: 'start',
     // lauree e diplomi sono date singole, non periodi
     chained: false,
@@ -332,7 +330,6 @@ const tracks = computed(() => ({
     label: t('experience.tracks.teaching'),
     icon: mdiHumanMaleBoard,
     color: COLORS.teaching,
-    textColor: '#7A5F53',
     side: 'end',
     // progetti singoli, con buchi in mezzo: niente concatenamento
     chained: false,
@@ -424,7 +421,7 @@ const leftLaneLabel = computed(() => trackList.value
   .map((track) => track.label)
   .join(' · '))
 
-const leftLaneColor = computed(() => tracks.value[isActive('data') ? 'data' : 'education'].textColor)
+const leftLaneColor = computed(() => tracks.value[isActive('data') ? 'data' : 'education'].color)
 
 function isActive(key) {
   return selected.value.includes(key)
@@ -486,6 +483,18 @@ function periodOf(entry) {
   padding-left: 0;
 }
 
+/* di default Vuetify 3 stringe ogni card attorno al suo testo: devono
+   essere tutte larghe quanto la colonna */
+.experience-timeline :deep(.v-timeline-item__body) {
+  justify-self: stretch;
+  width: 100%;
+}
+
+/* a due corsie, le colonne ai lati della linea sono uguali */
+.experience-timeline.experience-timeline--lanes {
+  grid-template-columns: minmax(0, 1fr) min-content minmax(0, 1fr);
+}
+
 .lane-label {
   letter-spacing: 2px !important;
   font-size: 0.85rem !important;
@@ -498,14 +507,13 @@ function periodOf(entry) {
 }
 
 .period-inline {
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
 }
 
 .exp-card {
   overflow: hidden;
   width: 100%;
-  max-width: 520px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
