@@ -143,7 +143,6 @@ import {
 } from '@mdi/js'
 import { findProject, isGitlab, projects } from '@/data/projects'
 import { usePageHead } from '@/composables/usePageHead'
-import { COLORS } from '@/plugins/vuetify'
 import { sanitizeHtml } from '@/utils/sanitizeHtml'
 
 // pdf.js pesa piu' di 1 MB: viene scaricato solo quando si apre un
@@ -187,7 +186,7 @@ usePageHead(() => {
 }
 
 /* ogni progetto si distingue per logo e divisori; quello aperto e' una
-   linguetta color tortora, della palette del sito */
+   linguetta piu' scura della barra (stessa tonalita' di secondary) */
 .project-tabs {
   padding-top: 6px;
   height: auto;
@@ -203,8 +202,8 @@ usePageHead(() => {
 }
 
 .project-tabs :deep(.v-tab--selected) {
-  background-color: v-bind('COLORS.teaching');
-  color: rgba(0, 0, 0, 0.87) !important;
+  background-color: #3b3932;
+  color: #fff !important;
   box-shadow: none !important;
 }
 
