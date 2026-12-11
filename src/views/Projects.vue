@@ -5,7 +5,8 @@
       :model-value="project.id"
       bg-color="secondary"
       color="white"
-      slider-color="white"
+      hide-slider
+      class="project-tabs"
       grow
       show-arrows
       center-active
@@ -20,6 +21,8 @@
         :to="`/projects/${item.id}/`"
         replace
       >
+        <!-- decorativo: il nome del progetto e' gia' scritto accanto -->
+        <img :src="item.logoUrl" alt="" class="project-tabs__logo" width="26" height="26">
         {{ item.name }}
       </v-tab>
     </v-tabs>
@@ -180,6 +183,38 @@ usePageHead(() => {
 /* il grigio delle icone di Vuetify 2: nero al 54% */
 .repo-button {
   color: rgba(0, 0, 0, 0.54);
+}
+
+/* ogni progetto si distingue per logo e divisori; quello aperto e' una
+   linguetta bianca che continua nella pagina */
+.project-tabs {
+  padding-top: 6px;
+  height: auto;
+}
+
+.project-tabs :deep(.v-tab) {
+  border-radius: 8px 8px 0 0;
+  height: 52px;
+}
+
+.project-tabs :deep(.v-tab + .v-tab) {
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.project-tabs :deep(.v-tab--selected) {
+  background-color: #fff;
+  color: rgba(0, 0, 0, 0.87) !important;
+  box-shadow: none !important;
+}
+
+.project-tabs__logo {
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
 }
 
 .project-logo {
