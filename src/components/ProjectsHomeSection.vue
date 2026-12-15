@@ -92,7 +92,7 @@ const { t } = useI18n()
 
 // I progetti in vetrina sulla home: struttura da projects.json, testi
 // dalle traduzioni, cosi' restano allineati alla pagina Progetti.
-const SHOWCASE = ['spotistats', 'scanbage']
+const SHOWCASE = ['spotistats', 'sales-report', 'scanbage']
 
 const showcase = SHOWCASE.map(findProject).filter(Boolean)
 </script>
