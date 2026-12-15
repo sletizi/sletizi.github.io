@@ -23,6 +23,31 @@
         ]
     },
     {
+        "id": "sales-report",
+        "date": 2026,
+        "name": "Sales Report",
+        "logo_file": "logo_sales_report.webp",
+        "pdf": "",
+        "video": "sales_report.mp4",
+        "techs": [
+            "PowerBI",
+            "dimensional-modeling",
+            "dax",
+            "power-query",
+            "dashboard-ux",
+            "bi-versioning"
+        ],
+        "collaborators": [],
+        "github": "",
+        "screenshots": [
+            "sales_report_1.webp",
+            "sales_report_2.webp",
+            "sales_report_3.webp",
+            "sales_report_4.webp",
+            "sales_report_5.webp"
+        ]
+    },
+    {
         "id": "powerbi-guide",
         "date": 2025,
         "name": "Power BI Guide",

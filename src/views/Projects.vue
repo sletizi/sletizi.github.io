@@ -79,10 +79,25 @@
       <ul class="tech-list d-flex flex-wrap justify-center my-6" :aria-label="t('projectsPage.techs')">
         <li v-for="tech in project.techs" :key="tech">
           <v-chip color="primary" variant="flat" class="ma-1">
-            {{ tech }}
+            {{ techLabel(tech) }}
           </v-chip>
         </li>
       </ul>
+
+      <!-- VIDEO DI NAVIGAZIONE ------------------------------------------- -->
+      <template v-if="project.videoUrl">
+        <h2 class="text-h4 text-center my-6">
+          {{ t('projectsPage.video') }}
+        </h2>
+        <video
+          :src="project.videoUrl"
+          class="project-video"
+          controls
+          playsinline
+          preload="metadata"
+          :aria-label="t('projectsPage.videoLabel', { name: project.name })"
+        />
+      </template>
 
       <!-- SCREENSHOT --------------------------------------------------------- -->
       <v-carousel
@@ -167,6 +182,13 @@ const description = computed(() => {
   return te(key) ? t(key) : ''
 })
 
+// le tecnologie sono nomi propri (PowerBI, Scala...), ma alcune sono
+// competenze da tradurre: in quel caso il testo sta in projects.<id>.techLabels
+function techLabel(tech) {
+  const key = `projects.${project.value.id}.techLabels.${tech}`
+  return te(key) ? t(key) : tech
+}
+
 usePageHead(() => {
   const short = t(`projects.${project.value.id}.shortDescription`)
   return {
@@ -247,6 +269,15 @@ usePageHead(() => {
 .tech-list {
   list-style: none;
   padding: 0;
+}
+
+.project-video {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  border-radius: 8px;
+  background: #000;
 }
 
 .guide-frame {

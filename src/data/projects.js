@@ -14,6 +14,8 @@ export const projects = projectsData.map((project) => ({
   logoUrl: assetUrl(logos, 'projects_logos', project.logo_file),
   screenshotUrls: project.screenshots.map((name) => assetUrl(screenshots, 'projects_screen', name)),
   // i PDF stanno in public/projects_pdf: vengono pubblicati cosi' come sono
+  // il video sta in public/projects_video: stesso criterio dei PDF
+  videoUrl: project.video ? `${import.meta.env.BASE_URL}projects_video/${project.video}` : null,
   pdfUrl: project.pdf ? `${import.meta.env.BASE_URL}projects_pdf/${project.pdf}` : null,
 }))
 

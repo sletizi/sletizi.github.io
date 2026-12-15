@@ -194,6 +194,8 @@ export default {
     techs: 'Technologies used',
     screenshots: 'Screenshots of {name}',
     screenshotAlt: 'Screenshot {n} of {total} of the {name} project',
+    video: 'Navigation video',
+    videoLabel: 'Navigation video of the {name} dashboard',
     guideTitle: 'Power BI Guide',
     repository: 'Repository of the {name} project',
   },
@@ -203,6 +205,18 @@ export default {
       techDescription: 'Data Analytics',
       shortDescription: 'A data analytics project built on my own Spotify listening history: a Spotify Wrapped available all year round, detailed and customisable.',
       description: '<p>SpotiStats is a data analytics project born to explore my personal Spotify listening history, offering a detailed and interactive overview much like the one Spotify Wrapped gives, but available at any time of the year and fully customisable.</p><p>🎯 Goals of the project:</p><ul><li>Bring together and centralise all the listening data coming from Spotify</li><li>Build an interactive Power BI dashboard to explore listening habits over time</li><li>Define and compute purpose-built KPIs for an in-depth analysis</li></ul>',
+    },
+    'sales-report': {
+      techDescription: 'Business Intelligence',
+      shortDescription: 'A 5-page Power BI dashboard on sales, margin, discounts, shipping and geography, built on the Superstore Sales Analytics dataset, with a star schema and period-over-period comparison.',
+      techLabels: {
+        'dimensional-modeling': 'Dimensional modelling',
+        'dax': 'DAX',
+        'power-query': 'Power Query',
+        'dashboard-ux': 'Dashboard UX',
+        'bi-versioning': 'BI project versioning',
+      },
+      description: '<p><strong>Sales Dashboard: Power BI on Superstore Sales Analytics</strong></p><p><strong>Dataset</strong></p><p><a href="https://www.kaggle.com/datasets/nafeesalmahadi/superstore-sales-analytics-dataset-2026">Superstore Sales Analytics Dataset - 2026</a>, published on Kaggle. It contains 51,290 rows of global retail sales from 2011 to 2014: about 25,000 orders, 4,873 customers and 10,292 products.</p><p><strong>Data model</strong></p><ul><li>The Flat Table was converted into a star schema with one fact table and 5 dimensions (Product, Customer, Geography, Ship Mode, Order Priority), built as calculated tables in DAX.</li><li>A Calendar table with a hierarchy and two relationships on the date: an active one on the order date and an inactive one on the ship date, activated with USERELATIONSHIP.</li></ul><p><strong>Power BI - Advanced features used</strong></p><ul><li><strong>Calculation group</strong> "Time Comparison" (CP / PP / Delta %): a single measure serves every indicator, and the delta is expressed in percentage points for percentage measures.</li><li><strong>Time intelligence</strong> in explicit DAX, based on SAMEPERIODLASTYEAR to compare with the same period of the previous year.</li><li><strong>Field parameters</strong> to pick the dimension and the KPI to analyse dynamically.</li><li><strong>Bookmarks</strong> for the pop-out menu: every page has "menu open" and "menu closed", and the "Go to" bookmarks switch page while closing the menu on all of them.</li><li><strong>Custom horizontal KPI cards</strong> showing the current value, the previous period and the % delta.</li><li><strong>PBIP project</strong> (report in PBIR, model in TMDL) versioned with Git.</li></ul>',
     },
     'powerbi-guide': {
       techDescription: 'Business Intelligence',
